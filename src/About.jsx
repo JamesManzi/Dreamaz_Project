@@ -749,7 +749,7 @@ const About = () => {
                                 <div>
                                     <span>Email Us</span>
                                     <a href="mailto:your-email@example.com">
-                                        your-email@example.com
+                                        DreamazInk@example.com
                                     </a>
                                 </div>
                             </div>
@@ -758,8 +758,8 @@ const About = () => {
                                 <div className="dreamaz-contact-icon">☎</div>
                                 <div>
                                     <span>Call Us</span>
-                                    <a href="tel:+250000000000">
-                                        +250 000 000 000
+                                    <a href="tel:+250788845123">
+                                        +250788845123
                                     </a>
                                 </div>
                             </div>
