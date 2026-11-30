@@ -1,4 +1,3 @@
-
 /* =========================================================
    DREAMAZ INK - ABOUT PAGE
 ========================================================= */
@@ -10,6 +9,7 @@
     --dreamaz-text: #242424;
     --dreamaz-muted: #777;
     --dreamaz-light: #f7f8f7;
+    --parallax: 0px;
 
     width: 100%;
     min-height: 100vh;
@@ -23,6 +23,54 @@
 .dreamaz-about *::before,
 .dreamaz-about *::after {
     box-sizing: border-box;
+}
+
+.dreamaz-about img {
+    display: block;
+    max-width: 100%;
+}
+
+/* =========================================================
+   KEYFRAMES
+========================================================= */
+
+@keyframes dreamaz-spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes dreamaz-rise {
+    from { transform: translateY(110%); }
+    to { transform: translateY(0); }
+}
+
+@keyframes dreamaz-fade-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dreamaz-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes dreamaz-kenburns {
+    from { transform: scale(1); }
+    to { transform: scale(1.12); }
+}
+
+@keyframes dreamaz-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-33.333%); }
+}
+
+@keyframes dreamaz-pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.45); }
+    100% { box-shadow: 0 0 0 22px rgba(39, 174, 96, 0); }
+}
+
+@keyframes dreamaz-glow-drift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-40px, 30px) scale(1.15); }
 }
 
 /* =========================================================
@@ -40,320 +88,327 @@
 }
 
 /* =========================================================
-   HERO SECTION
+   SCROLL REVEAL (replays every time it enters the screen)
 ========================================================= */
 
-.dreamaz-trending-hero {
-    position: relative;
-    width: 100%;
-    min-height: 680px;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-    padding: 100px 7% 110px;
-    color: #fff;
-    background:
-        radial-gradient(
-            circle at 80% 25%,
-            rgba(39, 174, 96, 0.17),
-            transparent 35%
-        ),
-        linear-gradient(
-            120deg,
-            #101010 0%,
-            #252525 55%,
-            #111 100%
-        );
+.dreamaz-about [data-reveal] {
+    opacity: 0;
+    transform: translateY(40px);
+    transition:
+        opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+        transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--d, 0ms);
+    will-change: opacity, transform;
 }
 
-.dreamaz-trending-hero::before {
-    content: "";
-    position: absolute;
-    width: 450px;
-    height: 450px;
-    right: -150px;
-    bottom: -220px;
-    border: 1px solid rgba(39, 174, 96, 0.2);
-    border-radius: 50%;
-    box-shadow:
-        0 0 0 50px rgba(39, 174, 96, 0.025),
-        0 0 0 100px rgba(39, 174, 96, 0.02);
-    pointer-events: none;
-}
+.dreamaz-about [data-reveal="left"] { transform: translateX(-60px); }
+.dreamaz-about [data-reveal="right"] { transform: translateX(60px); }
 
-.dreamaz-trending-hero::after {
-    content: "";
-    position: absolute;
-    width: 280px;
-    height: 280px;
-    top: -150px;
-    left: -100px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 50%;
-    pointer-events: none;
-}
-
-.dreamaz-trending-hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        90deg,
-        rgba(0, 0, 0, 0.25),
-        transparent 80%
-    );
-    pointer-events: none;
-}
-
-.dreamaz-trending-hero-layout {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 1500px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: 0.95fr 1.05fr;
-    align-items: center;
-    gap: 65px;
+.dreamaz-about [data-reveal].is-visible {
+    opacity: 1;
+    transform: translate(0, 0);
 }
 
 /* =========================================================
-   HERO TEXT
+   BUTTONS
 ========================================================= */
 
-.dreamaz-trending-hero-content {
-    width: 100%;
-    max-width: 600px;
-    text-align: left;
-    margin: 0;
-}
-
-.dreamaz-trending-eyebrow {
-    display: inline-block;
-    color: var(--dreamaz-green);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 4px;
-    margin-bottom: 25px;
-}
-
-.dreamaz-trending-hero-content h1 {
-    margin: 0 0 25px;
-    color: #fff;
-    font-size: clamp(43px, 5.3vw, 75px);
-    font-weight: 800;
-    line-height: 1.08;
-    letter-spacing: -3px;
-}
-
-.dreamaz-trending-hero-content h1 span {
-    display: block;
-    color: var(--dreamaz-green);
-}
-
-.dreamaz-trending-hero-content > p {
-    max-width: 540px;
-    margin: 0 0 32px;
-    color: rgba(255, 255, 255, 0.72);
-    font-size: 15px;
-    line-height: 1.9;
-}
-
-.dreamaz-trending-hero-button {
+.dreamaz-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 14px;
+    gap: 12px;
     min-height: 54px;
     padding: 0 30px;
-    border: 1px solid var(--dreamaz-green);
     border-radius: 4px;
-    background: var(--dreamaz-green);
-    color: #fff;
+    font-family: inherit;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.3s ease;
 }
 
-.dreamaz-trending-hero-button:hover {
+.dreamaz-btn-primary {
+    border: 1px solid var(--dreamaz-green);
+    background: var(--dreamaz-green);
+    color: #fff;
+}
+
+.dreamaz-btn-primary:hover {
     background: var(--dreamaz-green-dark);
     border-color: var(--dreamaz-green-dark);
     transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(39, 174, 96, 0.2);
+    box-shadow: 0 10px 25px rgba(39, 174, 96, 0.25);
 }
 
-.dreamaz-trending-hero-button span {
+.dreamaz-btn-primary span {
     font-size: 18px;
     transition: transform 0.3s ease;
 }
 
-.dreamaz-trending-hero-button:hover span {
+.dreamaz-btn-primary:hover span {
     transform: translate(3px, -3px);
 }
 
-.dreamaz-trending-count {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
-    margin-top: 35px;
+.dreamaz-btn-ghost {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: transparent;
+    color: #fff;
 }
 
-.dreamaz-trending-count strong {
-    color: var(--dreamaz-green);
-    font-size: 36px;
-    font-weight: 800;
-}
-
-.dreamaz-trending-count span {
-    color: rgba(255, 255, 255, 0.65);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
+.dreamaz-btn-ghost:hover {
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-3px);
 }
 
 /* =========================================================
-   HERO ARTWORK GALLERY
+   HERO
 ========================================================= */
 
-.dreamaz-hero-gallery {
-    width: 100%;
-    min-width: 0;
-    height: 490px;
-    display: grid;
-    grid-template-columns: 1.35fr 0.85fr;
-    gap: 15px;
-}
-
-.dreamaz-hero-main-image,
-.dreamaz-hero-small-image {
+.dreamaz-hero {
     position: relative;
-    min-width: 0;
+    width: 100%;
+    min-height: 720px;
+    display: flex;
+    align-items: center;
     overflow: hidden;
-    border-radius: 5px;
-    background: #292929;
+    padding: 100px 7% 120px;
+    color: #fff;
+    background: linear-gradient(120deg, #101010 0%, #252525 55%, #111 100%);
 }
 
-.dreamaz-hero-main-image {
-    height: 100%;
-}
-
-.dreamaz-hero-main-image::after,
-.dreamaz-hero-small-image::after {
-    content: "";
+.dreamaz-hero-glow {
     position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        to top,
-        rgba(0, 0, 0, 0.72),
-        transparent 55%
+    width: 620px;
+    height: 620px;
+    right: -120px;
+    top: -120px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(39, 174, 96, 0.28),
+        transparent 65%
     );
+    animation: dreamaz-glow-drift 14s ease-in-out infinite;
     pointer-events: none;
 }
 
-.dreamaz-hero-main-image img,
-.dreamaz-hero-small-image img {
+.dreamaz-hero::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    left: -180px;
+    bottom: -240px;
+    border: 1px solid rgba(39, 174, 96, 0.25);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 50px rgba(39, 174, 96, 0.03),
+        0 0 0 100px rgba(39, 174, 96, 0.02);
+    pointer-events: none;
+}
+
+.dreamaz-hero-layout {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1450px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 0.95fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.dreamaz-hero-content {
+    max-width: 640px;
+}
+
+.dreamaz-hero-eyebrow {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: var(--dreamaz-green);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    animation: dreamaz-fade-up 0.8s ease both;
+}
+
+.dreamaz-hero-content h1 {
+    margin: 0 0 26px;
+    font-size: clamp(42px, 5.4vw, 80px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -3px;
+}
+
+.dreamaz-line {
     display: block;
+    overflow: hidden;
+    padding-bottom: 6px;
+}
+
+.dreamaz-line em {
+    display: block;
+    font-style: normal;
+    animation: dreamaz-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.dreamaz-line:nth-child(1) em { animation-delay: 0.15s; }
+
+.dreamaz-line:nth-child(2) em {
+    color: var(--dreamaz-green);
+    animation-delay: 0.35s;
+}
+
+.dreamaz-hero-content > p {
+    max-width: 540px;
+    margin: 0 0 34px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 15px;
+    line-height: 1.9;
+    animation: dreamaz-fade-up 0.9s ease 0.6s both;
+}
+
+.dreamaz-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    animation: dreamaz-fade-up 0.9s ease 0.8s both;
+}
+
+/* HERO VISUAL */
+
+.dreamaz-hero-visual {
+    position: relative;
+    min-width: 0;
+    animation: dreamaz-fade-up 1s ease 0.4s both;
+}
+
+.dreamaz-hero-frame {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    height: 580px;
+    margin-left: auto;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #292929;
+    transform: translateY(calc(var(--parallax) * -0.35));
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+}
+
+.dreamaz-hero-frame img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.8s ease;
+    opacity: 0;
+    transition: opacity 1.2s ease;
 }
 
-.dreamaz-hero-main-image:hover img,
-.dreamaz-hero-small-image:hover img {
-    transform: scale(1.055);
+.dreamaz-hero-frame img.active {
+    opacity: 1;
+    animation: dreamaz-kenburns 6s ease-out forwards;
 }
 
-.dreamaz-hero-image-caption {
+.dreamaz-hero-frame::after {
+    content: "";
     position: absolute;
-    z-index: 2;
-    left: 25px;
-    right: 25px;
-    bottom: 25px;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent 40%);
+    pointer-events: none;
 }
 
-.dreamaz-hero-image-caption span {
-    display: block;
-    margin-bottom: 10px;
-    color: #8be0ac;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 2px;
-}
-
-.dreamaz-hero-image-caption h3 {
-    margin: 0;
-    color: #fff;
-    font-size: clamp(17px, 2vw, 24px);
-    font-weight: 800;
-    line-height: 1.3;
-    overflow-wrap: anywhere;
-}
-
-.dreamaz-hero-side-images {
-    min-width: 0;
-    display: grid;
-    grid-template-rows: 1fr 1fr;
-    gap: 15px;
-}
-
-.dreamaz-hero-small-image {
-    min-height: 0;
-}
-
-.dreamaz-hero-small-image span {
+.dreamaz-hero-dots {
     position: absolute;
-    z-index: 2;
-    left: 14px;
-    right: 10px;
-    bottom: 16px;
-    color: #fff;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    overflow-wrap: anywhere;
+    z-index: 3;
+    left: 24px;
+    bottom: 22px;
+    display: flex;
+    gap: 8px;
 }
 
-.dreamaz-hero-gallery-loading,
-.dreamaz-hero-gallery-empty {
-    grid-column: 1 / -1;
-    min-height: 100%;
+.dreamaz-hero-dots button {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dreamaz-hero-dots button.active {
+    width: 28px;
+    border-radius: 6px;
+    background: var(--dreamaz-green);
+    border-color: var(--dreamaz-green);
+}
+
+.dreamaz-hero-badge {
+    position: absolute;
+    z-index: 4;
+    top: 30px;
+    left: -10px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 18px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 5px;
-    background: rgba(255, 255, 255, 0.04);
-    color: rgba(255, 255, 255, 0.65);
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: var(--dreamaz-green);
+    color: #fff;
+    text-align: center;
+    animation:
+        dreamaz-float 5s ease-in-out infinite,
+        dreamaz-pulse-ring 2.4s ease-out infinite;
 }
 
-.dreamaz-hero-gallery-loading span {
-    font-size: 12px;
-}
-
-.dreamaz-hero-gallery-empty > span {
-    color: var(--dreamaz-green);
-    font-size: 85px;
-    font-weight: 900;
-    letter-spacing: -8px;
-}
-
-.dreamaz-hero-gallery-empty p {
-    margin: 0;
-    font-size: 12px;
+.dreamaz-hero-badge strong {
+    font-size: 11px;
     letter-spacing: 2px;
-    text-transform: uppercase;
 }
 
-/* =========================================================
-   HERO BOTTOM TEXT
-========================================================= */
+.dreamaz-hero-badge span {
+    margin-top: 4px;
+    padding: 0 10px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.3;
+}
 
-.dreamaz-trending-hero-bottom {
+.dreamaz-hero-chip {
+    position: absolute;
+    z-index: 4;
+    right: -14px;
+    bottom: 60px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 18px 8px 8px;
+    border-radius: 60px;
+    background: rgba(20, 20, 20, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+    font-size: 12px;
+    font-weight: 700;
+    animation: dreamaz-float 6s ease-in-out 1s infinite;
+}
+
+.dreamaz-hero-chip img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 30%;
+}
+
+.dreamaz-hero-bottom {
     position: absolute;
     z-index: 2;
     bottom: 28px;
@@ -365,7 +420,7 @@
     gap: 20px;
 }
 
-.dreamaz-trending-hero-bottom span {
+.dreamaz-hero-bottom span {
     color: rgba(255, 255, 255, 0.55);
     font-size: 10px;
     font-weight: 700;
@@ -373,21 +428,43 @@
 }
 
 /* =========================================================
-   TRENDING SECTION
+   MARQUEE
 ========================================================= */
 
-.dreamaz-trending-section {
-    width: 100%;
-    padding: 110px 5% 120px;
-    background: #fff;
-    scroll-margin-top: 30px;
+.dreamaz-marquee {
+    overflow: hidden;
+    padding: 20px 0;
+    background: var(--dreamaz-green);
+    color: #fff;
 }
 
-.dreamaz-trending-intro {
-    max-width: 760px;
-    margin: 0 auto 100px;
-    text-align: center;
+.dreamaz-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: dreamaz-marquee 28s linear infinite;
 }
+
+.dreamaz-marquee:hover .dreamaz-marquee-track {
+    animation-play-state: paused;
+}
+
+.dreamaz-marquee-track span {
+    padding: 0 28px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    white-space: nowrap;
+}
+
+.dreamaz-marquee-track i {
+    margin-left: 56px;
+    font-style: normal;
+    opacity: 0.7;
+}
+
+/* =========================================================
+   SHARED SECTION HEADINGS
+========================================================= */
 
 .dreamaz-section-eyebrow {
     display: inline-block;
@@ -398,7 +475,13 @@
     letter-spacing: 3px;
 }
 
-.dreamaz-trending-intro h2 {
+.dreamaz-section-intro {
+    max-width: 760px;
+    margin: 0 auto 90px;
+    text-align: center;
+}
+
+.dreamaz-section-intro h2 {
     margin: 0 0 20px;
     color: var(--dreamaz-dark);
     font-size: clamp(35px, 5vw, 55px);
@@ -406,11 +489,13 @@
     letter-spacing: -1.5px;
 }
 
-.dreamaz-trending-intro h2 span {
+.dreamaz-section-intro h2 span,
+.dreamaz-story-text h2 span,
+.dreamaz-cards-intro h2 span {
     color: var(--dreamaz-green);
 }
 
-.dreamaz-trending-intro p {
+.dreamaz-section-intro p {
     max-width: 620px;
     margin: auto;
     color: var(--dreamaz-muted);
@@ -419,77 +504,257 @@
 }
 
 /* =========================================================
-   ARTWORK STORIES
+   OUR STORY
 ========================================================= */
 
-.dreamaz-artwork-stories {
-    width: 100%;
-    max-width: 1550px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 110px;
+.dreamaz-story-section {
+    padding: 120px 6% 100px;
+    background: #fff;
 }
 
-.dreamaz-artwork-story {
-    width: 100%;
-    min-height: 550px;
+.dreamaz-story-grid {
+    max-width: 1300px;
+    margin: 0 auto 100px;
     display: grid;
-    grid-template-columns:
-        minmax(0, 1.9fr)
-        minmax(230px, 0.65fr);
+    grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: 55px;
+    gap: 90px;
 }
 
-.dreamaz-artwork-story.reverse {
-    grid-template-columns:
-        minmax(230px, 0.65fr)
-        minmax(0, 1.9fr);
-}
-
-.dreamaz-artwork-story.reverse .dreamaz-story-media {
-    order: 2;
-}
-
-.dreamaz-artwork-story.reverse .dreamaz-story-content {
-    order: 1;
-}
-
-/* =========================================================
-   ARTWORK IMAGE / VIDEO
-========================================================= */
-
-.dreamaz-story-media {
-    width: 100%;
-    min-width: 0;
-}
-
-.dreamaz-story-media-frame {
+.dreamaz-story-images {
     position: relative;
-    width: 100%;
-    height: 550px;
-    min-height: 550px;
-    overflow: hidden;
-    background: #f0f0f0;
-    border-radius: 3px;
+    padding-bottom: 80px;
 }
 
-.dreamaz-story-media-frame img,
-.dreamaz-story-media-frame video {
-    display: block;
+.dreamaz-story-img {
+    overflow: hidden;
+    border-radius: 4px;
+    background: #eee;
+}
+
+.dreamaz-story-img img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transition: transform 0.8s ease;
 }
 
-.dreamaz-story-media-frame:hover img,
-.dreamaz-story-media-frame:hover video {
-    transform: scale(1.035);
+.dreamaz-story-img:hover img {
+    transform: scale(1.06);
 }
 
-.dreamaz-story-number {
+.dreamaz-story-img-main {
+    width: 82%;
+    height: 560px;
+}
+
+.dreamaz-story-img-small {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 52%;
+    height: 300px;
+    border: 8px solid #fff;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    animation: dreamaz-float 7s ease-in-out infinite;
+}
+
+.dreamaz-story-text h2 {
+    margin: 0 0 25px;
+    color: var(--dreamaz-dark);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+}
+
+.dreamaz-story-text h2 span {
+    display: block;
+}
+
+.dreamaz-story-text p {
+    margin: 0 0 18px;
+    color: #666;
+    font-size: 15px;
+    line-height: 1.95;
+}
+
+.dreamaz-signature {
+    margin-top: 32px;
+    padding-left: 18px;
+    border-left: 3px solid var(--dreamaz-green);
+}
+
+.dreamaz-signature span {
+    display: block;
+    color: var(--dreamaz-dark);
+    font-size: 24px;
+    font-weight: 800;
+    font-style: italic;
+}
+
+.dreamaz-signature small {
+    color: #999;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* PILLARS */
+
+.dreamaz-pillars {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+}
+
+.dreamaz-pillar {
+    position: relative;
+    padding: 38px 32px;
+    border: 1px solid #ececec;
+    border-radius: 4px;
+    background: #fff;
+    overflow: hidden;
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease,
+        opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.dreamaz-pillar::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--dreamaz-green);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s ease;
+}
+
+.dreamaz-pillar:hover {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+}
+
+.dreamaz-pillar:hover::before {
+    transform: scaleX(1);
+}
+
+.dreamaz-pillar-number {
+    display: block;
+    margin-bottom: 18px;
+    color: var(--dreamaz-green);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.dreamaz-pillar h3 {
+    margin: 0 0 12px;
+    color: var(--dreamaz-dark);
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.dreamaz-pillar p {
+    margin: 0;
+    color: #777;
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+/* =========================================================
+   STATS
+========================================================= */
+
+.dreamaz-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 80px 7%;
+    background: var(--dreamaz-dark);
+    color: #fff;
+    text-align: center;
+}
+
+.dreamaz-stat strong {
+    display: block;
+    color: var(--dreamaz-green);
+    font-size: clamp(38px, 5vw, 60px);
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.dreamaz-stat span {
+    display: block;
+    margin-top: 8px;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   ARTWORK
+========================================================= */
+
+.dreamaz-artwork-section {
+    padding: 120px 5%;
+    background: #fff;
+    scroll-margin-top: 30px;
+}
+
+.dreamaz-artwork-list {
+    max-width: 1450px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 110px;
+}
+
+.dreamaz-artwork {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+    align-items: center;
+    gap: 70px;
+}
+
+.dreamaz-artwork.reverse {
+    grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr);
+}
+
+.dreamaz-artwork.reverse .dreamaz-artwork-media { order: 2; }
+.dreamaz-artwork.reverse .dreamaz-artwork-content { order: 1; }
+
+.dreamaz-artwork-frame {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    height: 640px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 3px;
+    background: #f0f0f0;
+}
+
+.dreamaz-artwork-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s ease;
+}
+
+.dreamaz-artwork-frame:hover img {
+    transform: scale(1.05);
+}
+
+.dreamaz-artwork-number {
     position: absolute;
     right: 22px;
     bottom: 20px;
@@ -497,9 +762,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 55px;
-    height: 55px;
-    border: 1px solid rgba(255, 255, 255, 0.6);
+    width: 56px;
+    height: 56px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
     border-radius: 50%;
     background: rgba(0, 0, 0, 0.45);
     color: #fff;
@@ -508,67 +773,32 @@
     backdrop-filter: blur(8px);
 }
 
-.dreamaz-story-placeholder {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #171717, #333);
-    color: #fff;
+.dreamaz-artwork-content {
+    max-width: 460px;
 }
 
-.dreamaz-story-placeholder span {
-    color: var(--dreamaz-green);
-    font-size: 65px;
-    font-weight: 900;
-    letter-spacing: -5px;
-}
-
-.dreamaz-story-placeholder p {
-    margin-top: 10px;
-    color: rgba(255, 255, 255, 0.65);
-    font-size: 12px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-/* =========================================================
-   ARTWORK DESCRIPTION
-========================================================= */
-
-.dreamaz-story-content {
-    width: 100%;
-    max-width: 420px;
-    min-width: 0;
-    padding: 15px 0;
-}
-
-.dreamaz-story-label {
+.dreamaz-artwork-label {
     display: block;
-    margin-bottom: 25px;
+    margin-bottom: 22px;
     color: var(--dreamaz-green);
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 2px;
 }
 
-.dreamaz-story-content h3 {
-    margin: 0 0 18px;
+.dreamaz-artwork-content h3 {
+    margin: 0 0 16px;
     color: var(--dreamaz-dark);
-    font-size: clamp(27px, 3vw, 39px);
+    font-size: clamp(28px, 3vw, 40px);
     font-weight: 800;
     line-height: 1.2;
     letter-spacing: -1px;
-    overflow-wrap: anywhere;
 }
 
-.dreamaz-story-category {
-    display: inline-flex;
-    align-items: center;
-    padding: 8px 13px;
+.dreamaz-artwork-category {
+    display: inline-block;
     margin-bottom: 22px;
+    padding: 8px 14px;
     border-left: 3px solid var(--dreamaz-green);
     background: #f2f8f4;
     color: #287a4b;
@@ -576,104 +806,112 @@
     font-weight: 700;
 }
 
-.dreamaz-story-content > p {
-    max-width: 400px;
-    margin: 0;
+.dreamaz-artwork-content > p {
+    margin: 0 0 24px;
     color: #777;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 2;
-    overflow-wrap: anywhere;
 }
 
-.dreamaz-story-bottom {
+.dreamaz-artwork-tags {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 12px;
-    margin-top: 45px;
-    padding-top: 18px;
+    gap: 8px;
+    margin: 0;
+    padding: 20px 0 0;
+    list-style: none;
     border-top: 1px solid #e9e9e9;
 }
 
-.dreamaz-story-bottom span {
-    color: #999;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
+.dreamaz-artwork-tags li {
+    padding: 6px 12px;
+    border: 1px solid #e3e3e3;
+    border-radius: 30px;
+    color: #666;
+    font-size: 11px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.dreamaz-artwork-tags li:hover {
+    border-color: var(--dreamaz-green);
+    background: var(--dreamaz-green);
+    color: #fff;
 }
 
 /* =========================================================
-   LOADING STATE
+   PLAYING CARDS
 ========================================================= */
 
-.dreamaz-artwork-loading {
-    min-height: 350px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
+.dreamaz-cards-section {
+    padding: 120px 6%;
+    background: #1c1c1c;
+    color: #fff;
 }
 
-.dreamaz-loading-spinner {
-    width: 45px;
-    height: 45px;
-    border: 3px solid #e7eee9;
-    border-top-color: var(--dreamaz-green);
-    border-radius: 50%;
-    animation: dreamaz-spin 0.8s linear infinite;
-}
-
-.dreamaz-artwork-loading p {
-    color: #777;
-    font-size: 13px;
-    letter-spacing: 0.5px;
-}
-
-@keyframes dreamaz-spin {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-/* =========================================================
-   EMPTY ARTWORK STATE
-========================================================= */
-
-.dreamaz-no-artwork {
-    min-height: 330px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 50px 20px;
-    background: #fafafa;
+.dreamaz-cards-intro {
+    max-width: 760px;
+    margin: 0 auto 70px;
     text-align: center;
 }
 
-.dreamaz-no-artwork-icon {
-    margin-bottom: 20px;
-    color: var(--dreamaz-green);
-    font-size: 45px;
-}
-
-.dreamaz-no-artwork h3 {
-    margin: 0 0 12px;
-    color: var(--dreamaz-dark);
-    font-size: 25px;
+.dreamaz-cards-intro h2 {
+    margin: 0 0 22px;
+    font-size: clamp(35px, 5vw, 55px);
     font-weight: 800;
+    letter-spacing: -1.5px;
 }
 
-.dreamaz-no-artwork p {
-    max-width: 450px;
+.dreamaz-cards-intro p {
     margin: 0;
-    color: #777;
-    font-size: 14px;
-    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 15px;
+    line-height: 1.95;
+}
+
+.dreamaz-cards-gallery {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.6fr 0.7fr 0.7fr;
+    gap: 22px;
+}
+
+.dreamaz-cards-gallery figure {
+    position: relative;
+    margin: 0;
+    height: 520px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #242424;
+}
+
+.dreamaz-cards-gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s ease;
+}
+
+.dreamaz-cards-gallery figure:hover img {
+    transform: scale(1.06);
+}
+
+.dreamaz-cards-gallery figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 40px 20px 18px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
 }
 
 /* =========================================================
-   CONTACT SECTION
+   CONTACT
 ========================================================= */
 
 .dreamaz-contact-section {
@@ -692,13 +930,7 @@
     align-items: start;
 }
 
-/* =========================================================
-   CONTACT INFORMATION
-========================================================= */
-
-.dreamaz-contact-info {
-    padding-top: 15px;
-}
+.dreamaz-contact-info { padding-top: 15px; }
 
 .dreamaz-contact-info h2 {
     margin: 0 0 22px;
@@ -745,6 +977,13 @@
     background: rgba(39, 174, 96, 0.1);
     color: var(--dreamaz-green);
     font-size: 20px;
+    transition: all 0.3s ease;
+}
+
+.dreamaz-contact-detail:hover .dreamaz-contact-icon {
+    background: var(--dreamaz-green);
+    color: #fff;
+    transform: scale(1.1);
 }
 
 .dreamaz-contact-detail div:last-child {
@@ -771,9 +1010,7 @@
     transition: color 0.3s ease;
 }
 
-.dreamaz-contact-detail a:hover {
-    color: var(--dreamaz-green);
-}
+.dreamaz-contact-detail a:hover { color: var(--dreamaz-green); }
 
 .dreamaz-contact-note {
     display: flex;
@@ -797,10 +1034,6 @@
     line-height: 1.7;
 }
 
-/* =========================================================
-   CONTACT FORM WRAPPER
-========================================================= */
-
 .dreamaz-contact-form-wrapper {
     width: 100%;
     padding: 42px;
@@ -809,9 +1042,7 @@
     box-shadow: 0 15px 50px rgba(0, 0, 0, 0.035);
 }
 
-.dreamaz-contact-form-heading {
-    margin-bottom: 30px;
-}
+.dreamaz-contact-form-heading { margin-bottom: 30px; }
 
 .dreamaz-contact-form-heading > span {
     display: block;
@@ -835,10 +1066,6 @@
     font-size: 13px;
     line-height: 1.8;
 }
-
-/* =========================================================
-   FORM FIELDS
-========================================================= */
 
 .dreamaz-contact-form {
     display: flex;
@@ -878,14 +1105,10 @@
     color: #222;
     font-family: inherit;
     font-size: 13px;
-    transition:
-        border-color 0.3s ease,
-        box-shadow 0.3s ease;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.dreamaz-form-group input {
-    height: 49px;
-}
+.dreamaz-form-group input { height: 49px; }
 
 .dreamaz-form-group textarea {
     min-height: 145px;
@@ -894,19 +1117,13 @@
 }
 
 .dreamaz-form-group input::placeholder,
-.dreamaz-form-group textarea::placeholder {
-    color: #aaa;
-}
+.dreamaz-form-group textarea::placeholder { color: #aaa; }
 
 .dreamaz-form-group input:focus,
 .dreamaz-form-group textarea:focus {
     border-color: var(--dreamaz-green);
     box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.08);
 }
-
-/* =========================================================
-   SUBMIT BUTTON
-========================================================= */
 
 .dreamaz-contact-submit {
     width: fit-content;
@@ -939,9 +1156,7 @@
     cursor: not-allowed;
 }
 
-.dreamaz-contact-submit > span:last-child {
-    font-size: 17px;
-}
+.dreamaz-contact-submit > span:last-child { font-size: 17px; }
 
 .dreamaz-button-spinner {
     width: 16px;
@@ -951,10 +1166,6 @@
     border-radius: 50%;
     animation: dreamaz-spin 0.7s linear infinite;
 }
-
-/* =========================================================
-   FORM FEEDBACK
-========================================================= */
 
 .dreamaz-form-message {
     margin-bottom: 22px;
@@ -997,7 +1208,8 @@
     font-size: 24px;
     cursor: pointer;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
-    transition: all 0.3s ease;
+    animation: dreamaz-fade-up 0.4s ease both;
+    transition: background 0.3s ease, transform 0.3s ease;
 }
 
 .dreamaz-back-to-top:hover {
@@ -1006,400 +1218,113 @@
 }
 
 /* =========================================================
-   SCROLL REVEAL ANIMATIONS
-========================================================= */
-
-.dreamaz-about [data-reveal] {
-    opacity: 0;
-    transition:
-        opacity 0.8s ease,
-        transform 0.8s ease;
-}
-
-.dreamaz-about [data-reveal="left"] {
-    transform: translateX(-45px);
-}
-
-.dreamaz-about [data-reveal="right"] {
-    transform: translateX(45px);
-}
-
-.dreamaz-about [data-reveal]:not([data-reveal="left"]):not([data-reveal="right"]) {
-    transform: translateY(30px);
-}
-
-.dreamaz-about [data-reveal].is-visible {
-    opacity: 1;
-    transform: translate(0, 0);
-}
-
-/* =========================================================
-   RESPONSIVE: TABLETS
+   RESPONSIVE
 ========================================================= */
 
 @media (max-width: 1100px) {
-    .dreamaz-trending-hero {
-        padding-left: 5%;
-        padding-right: 5%;
-    }
-
-    .dreamaz-trending-hero-layout {
-        gap: 35px;
-        grid-template-columns: 0.9fr 1.1fr;
-    }
-
-    .dreamaz-hero-gallery {
-        height: 420px;
-    }
-
-    .dreamaz-artwork-stories {
-        gap: 85px;
-    }
-
-    .dreamaz-artwork-story {
-        grid-template-columns:
-            minmax(0, 1.6fr)
-            minmax(210px, 0.75fr);
-        min-height: 450px;
-        gap: 35px;
-    }
-
-    .dreamaz-artwork-story.reverse {
-        grid-template-columns:
-            minmax(210px, 0.75fr)
-            minmax(0, 1.6fr);
-    }
-
-    .dreamaz-story-media-frame {
-        height: 450px;
-        min-height: 450px;
-    }
-
-    .dreamaz-contact-container {
-        gap: 45px;
-    }
-
-    .dreamaz-contact-form-wrapper {
-        padding: 32px;
-    }
+    .dreamaz-hero { padding-left: 5%; padding-right: 5%; }
+    .dreamaz-hero-layout { gap: 40px; }
+    .dreamaz-hero-frame { height: 500px; }
+    .dreamaz-story-grid { gap: 50px; }
+    .dreamaz-story-img-main { height: 480px; }
+    .dreamaz-artwork { gap: 40px; }
+    .dreamaz-artwork-frame { height: 520px; }
+    .dreamaz-contact-container { gap: 45px; }
+    .dreamaz-cards-gallery figure { height: 420px; }
 }
-
-/* =========================================================
-   RESPONSIVE: SMALL TABLETS
-========================================================= */
 
 @media (max-width: 850px) {
-    .dreamaz-trending-hero {
-        min-height: auto;
-        padding: 85px 6% 100px;
-    }
+    .dreamaz-hero { min-height: auto; padding: 85px 6% 110px; }
 
-    .dreamaz-trending-hero-layout {
+    .dreamaz-hero-layout {
         grid-template-columns: 1fr;
-        gap: 45px;
+        gap: 55px;
     }
 
-    .dreamaz-trending-hero-content {
-        max-width: 700px;
-        margin: auto;
-        text-align: center;
-    }
+    .dreamaz-hero-content { margin: auto; text-align: center; }
+    .dreamaz-hero-content > p { margin-left: auto; margin-right: auto; }
+    .dreamaz-hero-actions { justify-content: center; }
+    .dreamaz-hero-frame { max-width: 460px; margin: auto; height: 520px; }
+    .dreamaz-hero-badge { left: 0; }
+    .dreamaz-hero-chip { right: 0; }
+    .dreamaz-hero-bottom { left: 6%; right: 6%; }
 
-    .dreamaz-trending-hero-content > p {
-        margin-left: auto;
-        margin-right: auto;
-    }
+    .dreamaz-story-grid { grid-template-columns: 1fr; }
+    .dreamaz-pillars { grid-template-columns: 1fr; }
+    .dreamaz-stats { grid-template-columns: repeat(2, 1fr); row-gap: 45px; }
 
-    .dreamaz-trending-count {
-        align-items: center;
-    }
-
-    .dreamaz-hero-gallery {
-        width: 100%;
-        max-width: 650px;
-        height: 430px;
-        margin: auto;
-    }
-
-    .dreamaz-trending-hero-bottom {
-        left: 6%;
-        right: 6%;
-    }
-
-    .dreamaz-contact-container {
-        grid-template-columns: 1fr;
-        gap: 50px;
-    }
-
-    .dreamaz-contact-info {
-        max-width: 600px;
-    }
-
-    .dreamaz-contact-form-wrapper {
-        padding: 35px;
-    }
+    .dreamaz-contact-container { grid-template-columns: 1fr; gap: 50px; }
+    .dreamaz-contact-form-wrapper { padding: 35px; }
 }
 
-/* =========================================================
-   RESPONSIVE: MOBILE / SMALL TABLETS
-========================================================= */
-
 @media (max-width: 760px) {
-    .dreamaz-trending-section {
-        padding: 80px 5%;
-    }
+    .dreamaz-story-section,
+    .dreamaz-artwork-section,
+    .dreamaz-cards-section { padding: 80px 5%; }
 
-    .dreamaz-trending-intro {
-        margin-bottom: 65px;
-    }
+    .dreamaz-section-intro { margin-bottom: 60px; }
+    .dreamaz-artwork-list { gap: 80px; }
 
-    .dreamaz-artwork-stories {
-        gap: 75px;
-    }
-
-    .dreamaz-artwork-story,
-    .dreamaz-artwork-story.reverse {
+    .dreamaz-artwork,
+    .dreamaz-artwork.reverse {
         display: flex;
         flex-direction: column;
         align-items: stretch;
-        gap: 25px;
-        min-height: auto;
+        gap: 28px;
     }
 
-    .dreamaz-artwork-story.reverse .dreamaz-story-media,
-    .dreamaz-artwork-story.reverse .dreamaz-story-content {
-        order: initial;
-    }
+    .dreamaz-artwork.reverse .dreamaz-artwork-media,
+    .dreamaz-artwork.reverse .dreamaz-artwork-content { order: initial; }
 
-    .dreamaz-story-media-frame {
-        height: 430px;
-        min-height: 430px;
-    }
+    .dreamaz-artwork-frame { height: 460px; max-width: 100%; }
+    .dreamaz-artwork-content { max-width: 100%; }
 
-    .dreamaz-story-content {
-        max-width: 100%;
-        padding: 5px 0;
-    }
+    .dreamaz-cards-gallery { grid-template-columns: 1fr 1fr; }
+    .dreamaz-cards-wide { grid-column: 1 / -1; }
+    .dreamaz-cards-gallery figure { height: 360px; }
 
-    .dreamaz-story-content > p {
-        max-width: 650px;
-    }
-
-    .dreamaz-story-label {
-        margin-bottom: 15px;
-    }
-
-    .dreamaz-story-bottom {
-        margin-top: 25px;
-    }
-
-    .dreamaz-contact-section {
-        padding: 80px 6%;
-    }
+    .dreamaz-contact-section { padding: 80px 6%; }
 }
-
-/* =========================================================
-   RESPONSIVE: MOBILE
-========================================================= */
 
 @media (max-width: 520px) {
-    .dreamaz-trending-hero {
-        padding: 75px 6% 90px;
-    }
+    .dreamaz-hero { padding: 75px 6% 95px; }
+    .dreamaz-hero-eyebrow { font-size: 10px; letter-spacing: 3px; }
+    .dreamaz-hero-content h1 { font-size: 40px; letter-spacing: -1.5px; }
+    .dreamaz-hero-content > p { font-size: 13px; line-height: 1.8; }
+    .dreamaz-btn { min-height: 49px; padding: 0 20px; font-size: 11px; }
+    .dreamaz-hero-frame { height: 420px; }
+    .dreamaz-hero-badge { width: 88px; height: 88px; top: 18px; }
+    .dreamaz-hero-badge span { font-size: 9px; }
+    .dreamaz-hero-chip { bottom: 50px; font-size: 10px; }
+    .dreamaz-hero-bottom span { font-size: 8px; letter-spacing: 1px; }
 
-    .dreamaz-trending-eyebrow {
-        font-size: 10px;
-        letter-spacing: 3px;
-    }
+    .dreamaz-story-img-main { height: 380px; width: 86%; }
+    .dreamaz-story-img-small { height: 210px; }
+    .dreamaz-section-intro h2,
+    .dreamaz-cards-intro h2 { font-size: 36px; }
 
-    .dreamaz-trending-hero-content h1 {
-        font-size: 42px;
-        letter-spacing: -1.5px;
-    }
+    .dreamaz-artwork-frame { height: 380px; }
+    .dreamaz-artwork-number { width: 46px; height: 46px; font-size: 13px; }
 
-    .dreamaz-trending-hero-content > p {
-        font-size: 13px;
-        line-height: 1.8;
-    }
+    .dreamaz-cards-gallery { grid-template-columns: 1fr; }
+    .dreamaz-cards-gallery figure { height: 400px; }
+    .dreamaz-cards-wide { height: 260px !important; }
 
-    .dreamaz-trending-hero-button {
-        min-height: 49px;
-        padding: 0 19px;
-        font-size: 11px;
-    }
-
-    .dreamaz-trending-count {
-        margin-top: 25px;
-    }
-
-    .dreamaz-trending-count strong {
-        font-size: 30px;
-    }
-
-    .dreamaz-hero-gallery {
-        height: 330px;
-        grid-template-columns: 1.2fr 0.8fr;
-        gap: 9px;
-    }
-
-    .dreamaz-hero-side-images {
-        gap: 9px;
-    }
-
-    .dreamaz-hero-image-caption {
-        left: 13px;
-        right: 13px;
-        bottom: 15px;
-    }
-
-    .dreamaz-hero-image-caption span {
-        font-size: 8px;
-        letter-spacing: 1px;
-    }
-
-    .dreamaz-hero-image-caption h3 {
-        font-size: 15px;
-    }
-
-    .dreamaz-hero-small-image span {
-        left: 9px;
-        bottom: 10px;
-        font-size: 9px;
-    }
-
-    .dreamaz-trending-hero-bottom {
-        left: 6%;
-        right: 6%;
-        bottom: 18px;
-    }
-
-    .dreamaz-trending-hero-bottom span {
-        font-size: 8px;
-        letter-spacing: 1px;
-    }
-
-    .dreamaz-trending-section {
-        padding: 65px 5%;
-    }
-
-    .dreamaz-trending-intro {
-        margin-bottom: 50px;
-    }
-
-    .dreamaz-trending-intro h2 {
-        font-size: 36px;
-    }
-
-    .dreamaz-trending-intro p {
-        font-size: 13px;
-    }
-
-    .dreamaz-artwork-stories {
-        gap: 60px;
-    }
-
-    .dreamaz-story-media-frame {
-        height: 330px;
-        min-height: 330px;
-    }
-
-    .dreamaz-story-number {
-        right: 14px;
-        bottom: 14px;
-        width: 45px;
-        height: 45px;
-        font-size: 13px;
-    }
-
-    .dreamaz-story-content h3 {
-        font-size: 28px;
-    }
-
-    .dreamaz-story-content > p {
-        font-size: 13px;
-    }
-
-    .dreamaz-story-bottom span {
-        font-size: 8px;
-    }
-
-    .dreamaz-contact-section {
-        padding: 65px 5%;
-    }
-
-    .dreamaz-contact-info h2 {
-        font-size: 36px;
-    }
-
-    .dreamaz-contact-description {
-        font-size: 13px;
-    }
-
-    .dreamaz-contact-form-wrapper {
-        padding: 24px 18px;
-    }
-
-    .dreamaz-contact-form-heading h3 {
-        font-size: 24px;
-    }
-
-    .dreamaz-form-row {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .dreamaz-contact-submit {
-        width: 100%;
-    }
-
-    .dreamaz-back-to-top {
-        right: 15px;
-        bottom: 15px;
-        width: 43px;
-        height: 43px;
-    }
+    .dreamaz-contact-info h2 { font-size: 36px; }
+    .dreamaz-contact-form-wrapper { padding: 24px 18px; }
+    .dreamaz-form-row { grid-template-columns: 1fr; gap: 20px; }
+    .dreamaz-contact-submit { width: 100%; }
+    .dreamaz-back-to-top { right: 15px; bottom: 15px; width: 43px; height: 43px; }
 }
 
 /* =========================================================
-   VERY SMALL MOBILE
-========================================================= */
-
-@media (max-width: 360px) {
-    .dreamaz-trending-hero-content h1 {
-        font-size: 35px;
-    }
-
-    .dreamaz-hero-gallery {
-        height: 280px;
-    }
-
-    .dreamaz-hero-image-caption h3 {
-        font-size: 13px;
-    }
-
-    .dreamaz-trending-hero-bottom span {
-        font-size: 7px;
-    }
-
-    .dreamaz-story-media-frame {
-        height: 280px;
-        min-height: 280px;
-    }
-
-    .dreamaz-contact-form-wrapper {
-        padding: 20px 14px;
-    }
-}
-
-/* =========================================================
-   ACCESSIBILITY: REDUCED MOTION
+   REDUCED MOTION
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
     .dreamaz-about *,
     .dreamaz-about *::before,
     .dreamaz-about *::after {
-        scroll-behavior: auto !important;
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;

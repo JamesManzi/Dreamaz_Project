@@ -136,44 +136,57 @@ function Login() {
             setLoading(false);
         }
     };
-
     const handleGoogleSuccess = async (credentialResponse) => {
-        if (!credentialResponse?.credential) {
-            showError("Google did not return a valid credential.");
+    if (!credentialResponse?.credential) {
+        showError("Google did not return a valid credential.");
+        return;
+    }
+
+    setGoogleLoading(true);
+
+    try {
+        const res = await api.post("/google-register", {
+            credential: credentialResponse.credential
+        });
+
+        console.log("Google API response:", res.data);
+
+        if (!res.data.success) {
+            showError(res.data.message || "Google login failed.");
             return;
         }
 
-        setGoogleLoading(true);
+        const { user, token } = res.data;
 
-        try {
-            const res = await api.post("/google-register", {
-                credential: credentialResponse.credential
-            });
-
-            if (!res.data.success) {
-                showError(
-                    res.data.message || "Google login failed."
-                );
-                return;
-            }
-
-            authenticateUser(res.data.user, res.data.token);
-            showSuccess("Google login successful!");
-        } catch (error) {
-            console.log(
-                "Google Login Error:",
-                error.response?.data || error.message
-            );
-
-            showError(
-                error.response?.data?.message ||
-                "Unable to sign in with Google. Please try again."
-            );
-        } finally {
-            setGoogleLoading(false);
+        if (!token) {
+            console.error("Backend did not return an application JWT.");
+            showError("Authentication failed: your server did not return a token.");
+            return;
         }
-    };
 
+        if (!user) {
+            showError("Authentication failed: user information is missing.");
+            return;
+        }
+
+        authenticateUser(user, token);
+        showSuccess("Google login successful!");
+
+    } catch (error) {
+        console.error(
+            "Google Login Error:",
+            error.response?.data || error.message
+        );
+
+        showError(
+            error.response?.data?.message ||
+            "Unable to sign in with Google. Please try again."
+        );
+
+    } finally {
+        setGoogleLoading(false);
+    }
+};
     const handleGoogleError = () => {
         showError("Google sign-in was unsuccessful.");
     };
