@@ -1,6 +1,7 @@
 
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import "./Navbar.css";
 
 function Navbar() {
@@ -21,18 +22,26 @@ function Navbar() {
     return (
         <header className="menu-navbar">
 
-            {/* Logo */}
+            {/* BRAND LOGO */}
             <div className="menu-logo">
-                <NavLink to="/" onClick={closeMenu}>
-                    <h1>
-                        JACK<span className="logo1">$ON</span>
-                    </h1>
-                    <span className="logo-tagline">STYLE YOUR IDENTITY</span>
-                </NavLink>
+                <Link
+                    to="/"
+                    onClick={closeMenu}
+                    className="logo-link"
+                >
+                    <img
+                        src="/logo.svg"
+                        alt="Dreamaz Ink Logo"
+                        className="logo-image"
+                    />
+                </Link>
             </div>
 
-            {/* Desktop and Mobile Navigation */}
-            <nav className={`menu-navbar-links ${menuOpen ? "active" : ""}`}>
+            {/* NAVIGATION LINKS */}
+            <nav
+                id="mobile-navigation"
+                className={`menu-navbar-links ${menuOpen ? "active" : ""}`}
+            >
                 <ul>
                     {navLinks.map((link) => (
                         <li key={link.path}>
@@ -49,33 +58,48 @@ function Navbar() {
                         </li>
                     ))}
 
+                    {/* MOBILE LOGIN */}
                     <li className="mobile-login">
-                        <NavLink to="/login" onClick={closeMenu}>
+                        <NavLink
+                            to="/login"
+                            onClick={closeMenu}
+                        >
                             Login
+                            <ArrowUpRight size={17} />
                         </NavLink>
                     </li>
                 </ul>
             </nav>
 
-            {/* Right Actions */}
+            {/* DESKTOP LOGIN */}
             <div className="navbar-actions">
-                <NavLink to="/login" className="navbar-login">
-                    Login <span>↗</span>
-                </NavLink>
+                <Link
+                    to="/login"
+                    className="navbar-login"
+                >
+                    <span>Login</span>
+                    <ArrowUpRight size={17} />
+                </Link>
             </div>
 
-            {/* Mobile Menu Button */}
+            {/* MOBILE MENU BUTTON */}
             <button
                 className={`menu-toggle ${menuOpen ? "open" : ""}`}
                 onClick={() => setMenuOpen(!menuOpen)}
-                aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+                aria-label={
+                    menuOpen
+                        ? "Close navigation menu"
+                        : "Open navigation menu"
+                }
                 aria-expanded={menuOpen}
                 aria-controls="mobile-navigation"
                 type="button"
             >
-                <span></span>
-                <span></span>
-                <span></span>
+                {menuOpen ? (
+                    <X size={25} />
+                ) : (
+                    <Menu size={25} />
+                )}
             </button>
 
         </header>
