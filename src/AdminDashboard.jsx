@@ -4,6 +4,7 @@ import "./AdminDashboard.css";
 import AdminNavbar from "./AdminNavbar";
 import api from "./api";
 import { useMessage } from "./ShowMessage";
+import CustomCursor from "./CustomCursor";
 
 function AdminDashboard() {
     const [user, setUser] = useState("");
@@ -139,6 +140,7 @@ fetchOrders();
                             <p>Delivered Orders</p>
                         </div>
                     </div>
+                    <CustomCursor/>
                 </main>
             </div>
         </>

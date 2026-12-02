@@ -21,6 +21,7 @@ import {
 import api from "./api";
 import AdminNavbar from "./AdminNavbar";
 import "./ManageProducts.css";
+import CustomCursor from "./CustomCursor";
 
 // ==========================================
 // PRODUCT MEDIA SLIDESHOW
@@ -1213,7 +1214,7 @@ function ManageProducts() {
                 </div>
 
             )}
-
+            <CustomCursor/>
         </div>
 
     );

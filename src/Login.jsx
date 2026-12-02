@@ -21,6 +21,7 @@ import Spinner from "./Spinner";
 import { useMessage } from "./ShowMessage";
 
 import "./Login.css";
+import CustomCursor from "./CustomCursor";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const REMEMBER_KEY = "rememberedEmail";
@@ -477,7 +478,7 @@ function Login() {
                     </div>
 
                 </section>
-
+                <CustomCursor/>
             </div>
 
         </main>

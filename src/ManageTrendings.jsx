@@ -30,6 +30,7 @@ import {
 import AdminNavbar from "./AdminNavbar";
 import api from "./api";
 import "./ManageTrendings.css";
+import CustomCursor from "./CustomCursor";
 
 /* =========================================
    HELPERS
@@ -1496,6 +1497,7 @@ function ManageTrendings() {
                             </button>
                         </div>
                     </form>
+                    <CustomCursor/>
                 </div>
             )}
         </div>

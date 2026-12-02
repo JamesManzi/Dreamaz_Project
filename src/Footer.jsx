@@ -1,62 +1,39 @@
+
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import "./Footer.css";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
-/* =========================================================
-   TRUSTED BY LOGOS
-   Files live in: public/Trusted by
-   (the space in the folder name is encoded for the URL)
-========================================================= */
+import {
+    faInstagram,
+    faLinkedin
+} from "@fortawesome/free-brands-svg-icons";
+
+import { faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
+import "./Footer.css";
 
 const logo = (file) => encodeURI(`/Trusted by/${file}`);
 
 const TRUSTED_BY = [
-    {
-        name: "Isonga Market",
-        src: logo("Website stuff-15.svg"),
-        zoom: 1.1
-    },
-    {
-        name: "KaziEasy",
-        src: logo("Website stuff-16.svg"),
-        zoom: 1.1
-    },
-    {
-        name: "Some Flow",
-        src: logo("Website stuff-17.svg"),
-        zoom: 1.15
-    },
-    {
-        name: "Rwanda Cultural Museum",
-        src: logo("Website stuff-19.svg"),
-        zoom: 1.05
-    },
-    {
-        name: "African Fresh Market",
-        src: logo("Website stuff-20.svg"),
-        zoom: 0.97
-    },
-    {
-        name: "ApplyingA",
-        src: logo("Website stuff-21.svg"),
-        zoom: 1.1
-    }
+    { name: "Isonga Market", src: logo("Website stuff-15.svg") },
+    { name: "KaziEasy", src: logo("Website stuff-16.svg") },
+    { name: "Some Flow", src: logo("Website stuff-17.svg") },
+    { name: "Rwanda Cultural Museum", src: logo("Website stuff-19.svg") },
+    { name: "African Fresh Market", src: logo("Website stuff-20.svg") },
+    { name: "ApplyingA", src: logo("Website stuff-21.svg") }
 ];
 
 function Footer() {
     const footerRef = useRef(null);
 
-    /* Re-plays the entrance animation every time the footer
-       scrolls into view. */
     useEffect(() => {
         const root = footerRef.current;
-        if (!root) return undefined;
+        if (!root) return;
 
         const items = root.querySelectorAll("[data-footer-reveal]");
 
         if (!("IntersectionObserver" in window)) {
-            items.forEach((el) => el.classList.add("is-visible"));
-            return undefined;
+            items.forEach((item) => item.classList.add("is-visible"));
+            return;
         }
 
         const observer = new IntersectionObserver(
@@ -68,134 +45,133 @@ function Footer() {
                     );
                 });
             },
-            { threshold: 0.15 }
+            { threshold: 0.1 }
         );
 
-        items.forEach((el) => observer.observe(el));
+        items.forEach((item) => observer.observe(item));
 
         return () => observer.disconnect();
     }, []);
 
     const scrollToTop = () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
     };
 
     return (
-        <footer className="isonga-footer" ref={footerRef}>
+        <footer className="dreamaz-footer" ref={footerRef}>
 
             {/* TRUSTED BY */}
-            <section
-                className="dreamaz-trusted"
-                aria-labelledby="trusted-by-heading"
-            >
+            <section className="dreamaz-trusted">
                 <div className="dreamaz-trusted-inner">
-                    <div
-                        className="dreamaz-trusted-heading"
-                        data-footer-reveal
-                    >
-                        <span>OUR PARTNERS</span>
-                        <h2 id="trusted-by-heading">Trusted by</h2>
+
+                    <div className="trusted-heading" data-footer-reveal>
+                        <span className="trusted-line"></span>
+                        <p className="trusted-label">TRUSTED BY</p>
+                        <span className="trusted-line"></span>
                     </div>
 
                     <ul className="dreamaz-trusted-grid">
                         {TRUSTED_BY.map((item, index) => (
                             <li
                                 key={item.name}
-                                className="dreamaz-trusted-item"
                                 data-footer-reveal
-                                style={{ "--d": `${index * 90}ms` }}
+                                style={{ "--d": `${index * 70}ms` }}
                             >
                                 <img
                                     src={item.src}
                                     alt={item.name}
                                     title={item.name}
                                     loading="lazy"
-                                    style={{ "--zoom": item.zoom }}
                                 />
                             </li>
                         ))}
                     </ul>
+
                 </div>
             </section>
 
             {/* MAIN FOOTER */}
-            <div className="isonga-footer-container">
+            <div className="dreamaz-footer-main">
 
                 {/* BRAND */}
-                <div
-                    className="isonga-footer-brand"
-                    data-footer-reveal
-                >
+                <div className="dreamaz-footer-intro" data-footer-reveal>
                     <h2>
-                        Dreamaz<span>Ink</span>
+                        DREAMAZ<span> INK.</span>
                     </h2>
 
-                    <p>
-                        Original Rwandan-inspired artwork, printed on
-                        premium apparel and made to be worn with pride.
-                        Discover art that tells a story.
+                    <p className="dreamaz-footer-slogan">
+                        Art that tells a story.
                     </p>
 
-                    <Link to="/about" className="isonga-footer-cta">
-                        Our Story
-                        <span aria-hidden="true">↗</span>
+                    <p className="dreamaz-footer-description">
+                        Discover unique artwork, creative collections,
+                        and original designs inspired by stories worth sharing.
+                    </p>
+
+                    <Link to="/about" className="dreamaz-footer-contact">
+                        Discover our story
+                        <span>↗</span>
                     </Link>
                 </div>
 
-                {/* QUICK LINKS */}
-                <div
-                    className="isonga-footer-links"
-                    data-footer-reveal
-                    style={{ "--d": "100ms" }}
-                >
-                    <h3>Explore</h3>
-                    <Link to="/">Home</Link>
-                    <Link to="/fashion">Fashion</Link>
-                    <Link to="/accessories">Accessories</Link>
-                    <Link to="/prints">Prints</Link>
-                </div>
-
-                {/* MARKETPLACE */}
-                <div
-                    className="isonga-footer-links"
-                    data-footer-reveal
-                    style={{ "--d": "200ms" }}
-                >
-                    <h3>Marketplace</h3>
-                    <Link to="/login">Buyer Account</Link>
-                </div>
-
                 {/* INFORMATION */}
-                <div
-                    className="isonga-footer-links"
-                    data-footer-reveal
-                    style={{ "--d": "300ms" }}
-                >
-                    <h3>Information</h3>
-                    <Link to="/about">About Us</Link>
-                    <Link to="/privacy">Privacy Policy</Link>
+                <div className="dreamaz-footer-group" data-footer-reveal>
+                    <h3>INFORMATION</h3>
+
+                    <Link to="/login">My account</Link>
+                    <Link to="/privacy">Privacy policy</Link>
+                    <Link to="/about">About us</Link>
+                </div>
+
+                {/* SOCIAL LINKS */}
+                <div className="dreamaz-footer-group" data-footer-reveal>
+                    <h3>FOLLOW US</h3>
+
+                    <a
+                        href="https://www.instagram.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="dreamaz-social-link"
+                    >
+                        <FontAwesomeIcon icon={faInstagram} />
+                        Instagram
+                        <FontAwesomeIcon
+                            icon={faArrowUpRightFromSquare}
+                            className="social-arrow"
+                        />
+                    </a>
+
+                    <a
+                        href="https://www.linkedin.com/company/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="dreamaz-social-link"
+                    >
+                        <FontAwesomeIcon icon={faLinkedin} />
+                        LinkedIn
+                        <FontAwesomeIcon
+                            icon={faArrowUpRightFromSquare}
+                            className="social-arrow"
+                        />
+                    </a>
                 </div>
 
             </div>
 
             {/* BOTTOM BAR */}
-            <div className="isonga-footer-bottom">
+            <div className="dreamaz-footer-bottom">
                 <p>
                     © {new Date().getFullYear()} Dreamaz Ink.
                     All rights reserved.
                 </p>
 
-                <p>
-                    Discover Art That Tells a Story.
-                </p>
+                <p>ART THAT TELLS A STORY.</p>
 
-                <button
-                    type="button"
-                    className="isonga-footer-top"
-                    onClick={scrollToTop}
-                    aria-label="Back to top"
-                >
-                    Back to top ↑
+                <button type="button" onClick={scrollToTop}>
+                    BACK TO TOP ↑
                 </button>
             </div>
 

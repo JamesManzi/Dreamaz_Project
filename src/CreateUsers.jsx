@@ -14,6 +14,7 @@ import "./CreateUsers.css";
 import Spinner from "./Spinner";
 import AdminNavbar from "./AdminNavbar";
 import { useMessage } from "./ShowMessage";
+import CustomCursor from "./CustomCursor";
 function CreateUsers() {
     const [username, setUsername] = useState("");
     const [email, setEmail] = useState("");
@@ -211,6 +212,7 @@ function CreateUsers() {
                            )}
                         </button>
                     </div>
+                    <CustomCursor/>
                 </form>
             </div>
         </div>

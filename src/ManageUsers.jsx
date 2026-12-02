@@ -15,6 +15,7 @@ import {
 import "./ManageUsers.css";
 import AdminNavbar from "./AdminNavbar";
 import { useMessage } from "./ShowMessage";
+import CustomCursor from "./CustomCursor";
 function ManageUsers() {
 
     const [users, setUsers] = useState([]);
@@ -380,7 +381,7 @@ function ManageUsers() {
                         </div>
                     )}
                 </section>
-
+                <CustomCursor/>
             </main>
 
         </div>

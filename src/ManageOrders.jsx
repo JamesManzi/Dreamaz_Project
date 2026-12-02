@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import AdminNavbar from "./AdminNavbar";
 import api from "./api";
 import "./ManageOrders.css";
-
+import CustomCursor from "./CustomCursor";
 const STATUSES = [
     "Pending",
     "Processing",
@@ -759,7 +759,7 @@ function ManageOrders() {
                 )}
 
             </main>
-
+            <CustomCursor/>
         </div>
 
     );

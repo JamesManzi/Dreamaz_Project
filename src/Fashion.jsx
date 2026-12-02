@@ -6,6 +6,7 @@ import Footer from "./Footer";
 import Hero from "./Hero";
 import api from "./api";
 import { useMessage } from "./ShowMessage";
+import CustomCursor from "./CustomCursor";
 
 import "./Fashion.css";
 
@@ -1190,6 +1191,7 @@ function Fashion() {
                         </div>
                     ))}
                 </section>
+                <CustomCursor/>
             </main>
 
             <Footer />

@@ -22,6 +22,7 @@ import Spinner from "./Spinner";
 import { useMessage } from "./ShowMessage";
 
 import "./Register.css";
+import CustomCursor from "./CustomCursor";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN_PASSWORD = 8;
@@ -567,7 +568,7 @@ function Register() {
                     </div>
 
                 </section>
-
+                <CustomCursor/>
             </div>
 
         </main>

@@ -5,6 +5,7 @@ import { useMessage } from "./ShowMessage";
 import { FaCloudUploadAlt, FaTrash } from "react-icons/fa";
 import AdminNavbar from "./AdminNavbar";
 import "./CreateTrending.css";
+import CustomCursor from "./CustomCursor";
 function CreateTrending(){
     const [name,setName]=useState("");
     const [category,setCategory]=useState("");
@@ -186,6 +187,7 @@ const del = (index) => {
                         <button type="reset" onClick={handleReset}>Reset</button>
                     </div>
                 </form>
+                <CustomCursor/>
             </div>
         </div>
         </>

@@ -1,285 +1,337 @@
-/* =========================================================
-   FOOTER (compact)
-========================================================= */
 
-.isonga-footer {
-    width: 100%;
-    background: #233444;
-    color: white;
-    margin-top: 40px;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+
+.dreamaz-footer {
+    --yellow: #e6ad27;
+    background: #171717;
+    color: #fff;
+    padding: 0 5%;
+    font-family: 'DM Sans', sans-serif;
     overflow: hidden;
 }
 
-/* Entrance animation, replays each time the footer is in view */
+.dreamaz-footer * {
+    box-sizing: border-box;
+}
 
-.isonga-footer [data-footer-reveal] {
+/* TRUSTED BY */
+
+.dreamaz-trusted {
+    padding: 18px 0 22px;
+    border-bottom: 1px solid #333;
+}
+
+.dreamaz-trusted-inner {
+    max-width: 1250px;
+    margin: auto;
+}
+
+.trusted-heading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.trusted-label {
+    color: #aaa;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.trusted-line {
+    width: 25px;
+    height: 1px;
+    background: var(--yellow);
+}
+
+.dreamaz-trusted-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+    gap: 15px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.dreamaz-trusted-grid li {
+    width: 100%;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dreamaz-trusted-grid img {
+    width: 100%;
+    max-width: 155px;
+    height: 52px;
+    object-fit: contain;
+    opacity: 1;
+    filter: none;
+    transition: transform 0.3s ease;
+}
+
+.dreamaz-trusted-grid img:hover {
+    transform: scale(1.06);
+}
+
+/* MAIN FOOTER */
+
+.dreamaz-footer-main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 30px 0;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 35px;
+}
+
+/* BRAND */
+
+.dreamaz-footer-intro {
+    max-width: 350px;
+}
+
+.dreamaz-footer-intro h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 0 0 5px;
+}
+
+.dreamaz-footer-intro h2 span {
+    color: var(--yellow);
+}
+
+.dreamaz-footer-slogan {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.dreamaz-footer-description {
+    color: #999;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+    max-width: 320px;
+}
+
+.dreamaz-footer-contact {
+    display: inline-flex;
+    gap: 8px;
+    color: var(--yellow);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: 9px;
+}
+
+.dreamaz-footer-contact:hover {
+    color: #fff;
+}
+
+/* LINKS */
+
+.dreamaz-footer-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.dreamaz-footer-group h3 {
+    color: var(--yellow);
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin: 3px 0 5px;
+}
+
+.dreamaz-footer-group a {
+    color: #aaa;
+    font-size: 12px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.dreamaz-footer-group a:hover {
+    color: #fff;
+}
+
+/* SOCIAL */
+
+.dreamaz-footer-group .dreamaz-social-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.dreamaz-social-link svg:first-child {
+    color: var(--yellow);
+    font-size: 15px;
+}
+
+.dreamaz-social-link .social-arrow {
+    font-size: 9px;
+    opacity: 0.5;
+}
+
+/* BOTTOM */
+
+.dreamaz-footer-bottom {
+    max-width: 1250px;
+    min-height: 45px;
+    margin: auto;
+    border-top: 1px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.dreamaz-footer-bottom p {
+    color: #888;
+    font-size: 10px;
+    margin: 0;
+}
+
+.dreamaz-footer-bottom p:nth-child(2) {
+    letter-spacing: 1.5px;
+}
+
+.dreamaz-footer-bottom button {
+    background: none;
+    border: none;
+    color: #aaa;
+    font-family: inherit;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.dreamaz-footer-bottom button:hover {
+    color: var(--yellow);
+}
+
+/* REVEAL */
+
+[data-footer-reveal] {
     opacity: 0;
-    transform: translateY(22px);
-    transition:
-        opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
-        transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transform: translateY(10px);
+    transition: opacity .5s ease, transform .5s ease;
     transition-delay: var(--d, 0ms);
 }
 
-.isonga-footer [data-footer-reveal].is-visible {
+[data-footer-reveal].is-visible {
     opacity: 1;
     transform: translateY(0);
 }
 
-/* =========================================================
-   TRUSTED BY
-========================================================= */
+/* TABLET */
 
-.dreamaz-trusted {
-    background: #000;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 34px 5% 28px;
-}
-
-.dreamaz-trusted-inner {
-    max-width: 1450px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: 150px 1fr;
-    align-items: center;
-    gap: 30px;
-}
-
-.dreamaz-trusted-heading span {
-    display: block;
-    margin-bottom: 6px;
-    color: #27ae60;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 3px;
-}
-
-.dreamaz-trusted-heading h2 {
-    margin: 0;
-    color: #fff;
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-}
-
-.dreamaz-trusted-grid {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 0 10px;
-}
-
-.dreamaz-trusted-item {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 80px;
-    overflow: hidden;
-    background: #000;
-}
-
-/* Logos are 1080x1080 artboards with a black background.
-   object-fit: cover crops the empty space above and below, and
-   lighten blending keeps the black seamless on the dark band. */
-
-.dreamaz-trusted-item img {
-    display: block;
-    width: 100%;
-    height: 80px;
-    object-fit: cover;
-    mix-blend-mode: lighten;
-    opacity: 0.8;
-    transform: scale(var(--zoom, 1));
-    transition:
-        opacity 0.4s ease,
-        transform 0.5s ease;
-}
-
-.dreamaz-trusted-item:hover img {
-    opacity: 1;
-    transform: scale(calc(var(--zoom, 1) * 1.06));
-}
-
-/* =========================================================
-   MAIN FOOTER
-========================================================= */
-
-.isonga-footer-container {
-    max-width: 1450px;
-    margin: auto;
-    padding: 34px 5% 28px;
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-    gap: 35px;
-}
-
-.isonga-footer-brand h2 {
-    font-size: 22px;
-    margin: 0 0 10px;
-    color: white;
-    font-weight: 700;
-}
-
-.isonga-footer-brand h2 span {
-    color: #27ae60;
-}
-
-.isonga-footer-brand p {
-    max-width: 360px;
-    margin: 0 0 14px;
-    color: #b7c3ce;
-    font-size: 12.5px;
-    line-height: 1.7;
-}
-
-.isonga-footer-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 16px;
-    border: 1px solid #27ae60;
-    border-radius: 3px;
-    color: #fff;
-    font-size: 12px;
-    font-weight: 700;
-    text-decoration: none;
-    transition: all 0.3s ease;
-}
-
-.isonga-footer-cta:hover {
-    background: #27ae60;
-    transform: translateY(-2px);
-}
-
-.isonga-footer-cta span {
-    transition: transform 0.3s ease;
-}
-
-.isonga-footer-cta:hover span {
-    transform: translate(3px, -3px);
-}
-
-.isonga-footer-links {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-}
-
-.isonga-footer-links h3 {
-    font-size: 14px;
-    margin: 0 0 4px;
-    color: white;
-}
-
-.isonga-footer-links a {
-    width: fit-content;
-    color: #b7c3ce;
-    font-size: 13px;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-.isonga-footer-links a:hover {
-    color: #27ae60;
-    transform: translateX(4px);
-}
-
-/* =========================================================
-   BOTTOM BAR
-========================================================= */
-
-.isonga-footer-bottom {
-    max-width: 1450px;
-    margin: auto;
-    padding: 14px 5%;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-}
-
-.isonga-footer-bottom p {
-    font-size: 12px;
-    color: #aab8c5;
-    margin: 0;
-}
-
-.isonga-footer-top {
-    padding: 6px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 3px;
-    background: transparent;
-    color: #aab8c5;
-    font-family: inherit;
-    font-size: 12px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.isonga-footer-top:hover {
-    border-color: #27ae60;
-    background: #27ae60;
-    color: #fff;
-}
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
-
-@media (max-width: 1000px) {
-    .dreamaz-trusted-inner {
-        grid-template-columns: 1fr;
-        gap: 14px;
+@media (max-width: 800px) {
+    .dreamaz-trusted-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
     }
 
-    .dreamaz-trusted-heading {
-        display: flex;
-        align-items: baseline;
-        gap: 14px;
+    .dreamaz-footer-main {
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 20px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+    .dreamaz-footer {
+        padding: 0 5%;
     }
 
-    .dreamaz-trusted-heading span {
-        margin: 0;
+    .dreamaz-trusted {
+        padding: 15px 0;
+    }
+
+    .trusted-heading {
+        margin-bottom: 10px;
     }
 
     .dreamaz-trusted-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-@media (max-width: 750px) {
-    .dreamaz-trusted {
-        padding: 28px 6% 20px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 5px 10px;
     }
 
-    .dreamaz-trusted-item,
-    .dreamaz-trusted-item img {
-        height: 70px;
+    .dreamaz-trusted-grid li {
+        height: 48px;
     }
 
-    .isonga-footer-container {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 24px 20px;
-        padding: 28px 6% 22px;
+    .dreamaz-trusted-grid img {
+        max-width: 125px;
+        height: 43px;
     }
 
-    .isonga-footer-brand {
+    .dreamaz-footer-main {
+        padding: 23px 0;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 15px;
+    }
+
+    .dreamaz-footer-intro {
         grid-column: 1 / -1;
+        max-width: 100%;
     }
 
-    .isonga-footer-bottom {
-        flex-direction: column;
-        text-align: center;
-        gap: 8px;
-        padding: 14px 15px;
+    .dreamaz-footer-intro h2 {
+        font-size: 22px;
+    }
+
+    .dreamaz-footer-description {
+        max-width: 100%;
+    }
+
+    .dreamaz-footer-group {
+        gap: 9px;
+    }
+
+    .dreamaz-footer-bottom {
+        min-height: 42px;
+        flex-wrap: wrap;
+        padding: 10px 0;
+    }
+
+    .dreamaz-footer-bottom p:nth-child(2) {
+        display: none;
     }
 }
+
+/* SMALL PHONES */
+
+@media (max-width: 360px) {
+    .dreamaz-footer-main {
+        gap: 22px 10px;
+    }
+
+    .dreamaz-footer-group a {
+        font-size: 11px;
+    }
+
+    .dreamaz-footer-bottom p {
+        font-size: 9px;
+    }
+}
+
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
-    .isonga-footer [data-footer-reveal] {
+    [data-footer-reveal] {
         opacity: 1;
         transform: none;
         transition: none;

@@ -9,6 +9,7 @@ import api from "./api";
 import { useMessage } from "./ShowMessage";
 
 import "./Prints.css";
+import CustomCursor from "./CustomCursor";
 
 const PRODUCTS_PER_PAGE = 8;
 
@@ -1046,6 +1047,7 @@ function Prints() {
                         ))}
                     </div>
                 </section>
+                <CustomCursor/>
             </main>
 
             <Footer />

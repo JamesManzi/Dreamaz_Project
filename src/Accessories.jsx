@@ -7,7 +7,7 @@ import Footer from "./Footer";
 import Hero from "./Hero";
 import api from "./api";
 import { useMessage } from "./ShowMessage";
-
+import CustomCursor from "./CustomCursor";
 import "./Accessories.css";
 
 const PRODUCTS_PER_PAGE = 8;
@@ -1055,6 +1055,7 @@ function Accessories() {
                         ))}
                     </div>
                 </section>
+                <CustomCursor/>
             </main>
 
             <Footer />

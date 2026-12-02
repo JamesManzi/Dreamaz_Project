@@ -1,0 +1,71 @@
+
+/* =====================================
+   DREAMAZ INK - YELLOW CUSTOM CURSOR
+===================================== */
+
+html,
+body,
+body * {
+    cursor: none !important;
+}
+
+/* Normal circular cursor */
+.custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 18px;
+    height: 18px;
+
+    background: #FFD700;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+
+    pointer-events: none;
+    z-index: 9999999;
+
+    transform: translate(-50%, -50%);
+    opacity: 0;
+
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+
+    transition:
+        width 0.25s ease,
+        height 0.25s ease,
+        opacity 0.2s ease,
+        box-shadow 0.25s ease;
+}
+
+/* Cursor visible */
+.custom-cursor.cursor-visible {
+    opacity: 1;
+}
+
+/* Bigger cursor on buttons and links */
+.custom-cursor.cursor-hover {
+    width: 42px;
+    height: 42px;
+
+    /* Always solid yellow */
+    background: #FFD700;
+
+    border: 2px solid #ffffff;
+
+    box-shadow:
+        0 0 18px rgba(255, 215, 0, 0.8),
+        0 0 35px rgba(255, 215, 0, 0.5);
+}
+
+/* Touch devices */
+@media (hover: none), (pointer: coarse) {
+    html,
+    body,
+    body * {
+        cursor: auto !important;
+    }
+
+    .custom-cursor {
+        display: none;
+    }
+}

@@ -3,6 +3,7 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import api from "./api";
 import "./About.css";
+import CustomCursor from "./CustomCursor";
 
 /* =========================================================
    IMAGES
@@ -367,6 +368,7 @@ const About = () => {
     return (
         <div className="dreamaz-about" ref={pageRef}>
             <Navbar />
+            <CustomCursor/>
 
             <div
                 className="dreamaz-scroll-progress"

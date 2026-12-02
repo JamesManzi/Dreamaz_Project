@@ -1,0 +1,56 @@
+
+/* Global responsive foundation */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+
+html {
+  overflow-x: clip;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: clip;
+}
+
+/* Prevent media from overflowing */
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+/* Prevent long content from breaking layouts */
+p,
+h1,
+h2,
+h3,
+h4,
+a,
+button {
+  overflow-wrap: break-word;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  img {
+    max-width: 100%;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    max-width: 100%;
+  }
+}

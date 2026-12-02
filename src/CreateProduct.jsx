@@ -12,6 +12,7 @@ import "./CreateProduct.css";
 import Spinner from "./Spinner";
 import AdminNavbar from "./AdminNavbar";
 import { ShowMessage, useMessage } from "./ShowMessage";
+import CustomCursor from "./CustomCursor";
 function CreateProduct() {
     const [name, setName] = useState("");
     const [price,setPrice]=useState("");
@@ -305,7 +306,7 @@ function CreateProduct() {
                         
                     </div>
                 </form>
-
+                <CustomCursor/>
             </main>
         </div>
     );

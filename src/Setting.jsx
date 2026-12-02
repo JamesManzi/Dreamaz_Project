@@ -12,6 +12,7 @@ import api from "./api";
 import Spinner from "./Spinner";
 import AdminNavbar from "./AdminNavbar";
 import { useMessage } from "./ShowMessage";
+import CustomCursor from "./CustomCursor";
 function Setting() {
     const [profilePreview, setProfilePreview] = useState(null);
     const [profileFile, setProfileFile] = useState(null);
@@ -515,9 +516,8 @@ function Setting() {
                     </Link>
 
                 </div>
-
+                <CustomCursor/>
             </form>
-
         </div>
     );
 }

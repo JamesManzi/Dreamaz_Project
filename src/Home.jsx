@@ -13,6 +13,7 @@ import Hero from "./Hero";
 import api from "./api";
 import Loading from "./Loading";
 import "./Home.css";
+import CustomCursor from "./CustomCursor";
 
 /* =========================================================
    HELPERS
@@ -1353,6 +1354,7 @@ function Home() {
                         </div>
                     </div>
                 </section>
+                <CustomCursor/>
 
             </main>
 
