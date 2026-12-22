@@ -22,6 +22,7 @@ import { useMessage } from "../components/ShowMessage";
 
 import "../styles/Login.css";
 import CustomCursor from "../components/CustomCursor";
+import Footer from "../components/Footer";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const REMEMBER_KEY = "rememberedEmail";
@@ -480,7 +481,7 @@ function Login() {
                 </section>
                 <CustomCursor/>
             </div>
-
+            <Footer/>
         </main>
     );
 }

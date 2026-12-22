@@ -3,9 +3,10 @@ import { NavLink } from "react-router-dom";
 import "../styles/Navbar.css";
 const links=[
   {name:"Home",path:"/"},
+  {name:"Merchs",path:"/merchs"},
   {name:"Works",path:"/works"},
   {name:"About",path:"/about"},
-  {name:"Contact",path:"/contact"}
+  {name:"Contact",path:"/contact"},
 ]
 function Navbar(){
   return(
@@ -13,7 +14,7 @@ function Navbar(){
     <div className="navbar-page">
       <div className="nav-logo">
         <img
-        src="public/logo.svg"
+        src="./logo.svg"
         alt="Dreamaz Logo"
         />
       </div>

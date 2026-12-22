@@ -27,6 +27,8 @@ import Works from "./pages/Works";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Hero from "./components/Hero";
+import Merchs from "./pages/Merchs";
+import Footer from "./components/Footer";
 
 function App() {
     const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID?.trim();
@@ -71,6 +73,8 @@ console.log("Google Client ID loaded:", Boolean(googleClientId));
                     <Route path="/about" element={<About/>}/>
                     <Route path="/contact" element={<Contact/>}/>
                     <Route path="/hero" element={<Hero/>}/>
+                    <Route path="/merchs" element={<Merchs/>}/>
+                    <Route path="/footer" element={<Footer/>}/>
                 </Routes>
             </BrowserRouter>
         </GoogleOAuthProvider>

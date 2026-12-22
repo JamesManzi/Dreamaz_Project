@@ -1,339 +1,221 @@
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+/* ==========================================================================
+   Dreamaz Ink Footer (Logos Only, Compact Layout, Larger Logos)
+   ========================================================================== */
 
 .dreamaz-footer {
-    --yellow: #e6ad27;
-    background: #171717;
-    color: #fff;
-    padding: 0 5%;
-    font-family: 'DM Sans', sans-serif;
-    overflow: hidden;
+  width: 100%;
+  background-color: #ffffff;
+  color: #111827;
+  border-top: 1px solid rgba(15, 23, 42, 0.12);
+  font-family: inherit;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
 }
 
-.dreamaz-footer * {
-    box-sizing: border-box;
+.dreamaz-footer *,
+.dreamaz-footer *::before,
+.dreamaz-footer *::after {
+  box-sizing: border-box;
 }
 
-/* TRUSTED BY */
+/* --------------------------------------------------------------------------
+   Main Row: Large Dreamaz Logo (Left) | Divider | Partner Logos (Right)
+   -------------------------------------------------------------------------- */
 
-.dreamaz-trusted {
-    padding: 18px 0 22px;
-    border-bottom: 1px solid #333;
+.footer-main-row {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 2rem clamp(1.25rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: minmax(260px, 0.7fr) minmax(0, 1.9fr);
+  align-items: center;
+  gap: 2.5rem;
 }
 
-.dreamaz-trusted-inner {
-    max-width: 1250px;
-    margin: auto;
+.footer-brand-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding-right: 2rem;
+  border-right: 1px solid rgba(15, 23, 42, 0.12);
 }
 
-.trusted-heading {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 15px;
+.footer-logo-large {
+  width: clamp(240px, 26vw, 360px);
+  height: auto;
+  max-height: 160px;
+  object-fit: contain;
+  display: block;
+  filter: invert(1);
+  mix-blend-mode: multiply;
 }
 
-.trusted-label {
-    color: #aaa;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin: 0;
+.footer-slogan {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #6b7280;
 }
 
-.trusted-line {
-    width: 25px;
-    height: 1px;
-    background: var(--yellow);
+/* Right: Single-Row Partner Logos */
+.footer-partners {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  min-width: 0;
 }
 
-.dreamaz-trusted-grid {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    align-items: center;
-    justify-items: center;
-    gap: 15px;
-    padding: 0;
-    margin: 0;
-    list-style: none;
+.footer-partners-title {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6b7280;
 }
 
-.dreamaz-trusted-grid li {
-    width: 100%;
-    height: 58px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.partner-logos {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: 1rem;
 }
 
-.dreamaz-trusted-grid img {
-    width: 100%;
-    max-width: 155px;
-    height: 52px;
-    object-fit: contain;
-    opacity: 1;
-    filter: none;
-    transition: transform 0.3s ease;
+.partner-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 105px;
+  width: 100%;
+  max-width: 165px;
+  transition: transform 0.25s ease;
 }
 
-.dreamaz-trusted-grid img:hover {
-    transform: scale(1.06);
+.partner-logo:hover {
+  transform: translateY(-2px);
 }
 
-/* MAIN FOOTER */
-
-.dreamaz-footer-main {
-    max-width: 1250px;
-    margin: auto;
-    padding: 30px 0;
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 35px;
+.partner-logo img {
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: invert(1);
+  mix-blend-mode: multiply;
 }
 
-/* BRAND */
+/* --------------------------------------------------------------------------
+   Bottom Strip
+   -------------------------------------------------------------------------- */
 
-.dreamaz-footer-intro {
-    max-width: 350px;
+.footer-bottom {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0.9rem clamp(1.25rem, 4vw, 3rem);
+  border-top: 1px solid rgba(15, 23, 42, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: #6b7280;
 }
 
-.dreamaz-footer-intro h2 {
-    font-family: 'Manrope', sans-serif;
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: -1px;
-    margin: 0 0 5px;
+.footer-bottom p {
+  margin: 0;
 }
 
-.dreamaz-footer-intro h2 span {
-    color: var(--yellow);
+.footer-back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: transparent;
+  color: #111827;
+  font: inherit;
+  font-size: 0.825rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
-.dreamaz-footer-slogan {
-    font-size: 14px;
-    font-weight: 700;
-    margin: 0 0 6px;
+.footer-back-top:hover {
+  background-color: rgba(17, 24, 39, 0.05);
+  border-color: rgba(17, 24, 39, 0.24);
+  transform: translateY(-1px);
 }
 
-.dreamaz-footer-description {
-    color: #999;
-    font-size: 12px;
-    line-height: 1.6;
-    margin: 0;
-    max-width: 320px;
+.footer-back-top:focus-visible {
+  outline: 2px solid #111827;
+  outline-offset: 3px;
 }
 
-.dreamaz-footer-contact {
-    display: inline-flex;
-    gap: 8px;
-    color: var(--yellow);
-    font-size: 12px;
-    font-weight: 600;
-    text-decoration: none;
-    margin-top: 9px;
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 960px) {
+  .footer-main-row {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .footer-brand-left {
+    padding-right: 0;
+    padding-bottom: 1.25rem;
+    border-right: none;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+  }
+
+  .partner-logos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .partner-logo {
+    height: 92px;
+    max-width: 150px;
+  }
 }
 
-.dreamaz-footer-contact:hover {
-    color: #fff;
-}
+@media (max-width: 640px) {
+  .partner-logos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 
-/* LINKS */
+  .partner-logo {
+    height: 82px;
+    max-width: 120px;
+  }
 
-.dreamaz-footer-group {
-    display: flex;
+  .footer-bottom {
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
+  }
 }
 
-.dreamaz-footer-group h3 {
-    color: var(--yellow);
-    font-family: 'Manrope', sans-serif;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    margin: 3px 0 5px;
+
+
+
+.work-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.dreamaz-footer-group a {
-    color: #aaa;
-    font-size: 12px;
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-.dreamaz-footer-group a:hover {
-    color: #fff;
-}
-
-/* SOCIAL */
-
-.dreamaz-footer-group .dreamaz-social-link {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-}
-
-.dreamaz-social-link svg:first-child {
-    color: var(--yellow);
-    font-size: 15px;
-}
-
-.dreamaz-social-link .social-arrow {
-    font-size: 9px;
-    opacity: 0.5;
-}
-
-/* BOTTOM */
-
-.dreamaz-footer-bottom {
-    max-width: 1250px;
-    min-height: 45px;
-    margin: auto;
-    border-top: 1px solid #333;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-.dreamaz-footer-bottom p {
-    color: #888;
-    font-size: 10px;
-    margin: 0;
-}
-
-.dreamaz-footer-bottom p:nth-child(2) {
-    letter-spacing: 1.5px;
-}
-
-.dreamaz-footer-bottom button {
-    background: none;
-    border: none;
-    color: #aaa;
-    font-family: inherit;
-    font-size: 10px;
-    cursor: pointer;
-}
-
-.dreamaz-footer-bottom button:hover {
-    color: var(--yellow);
-}
-
-/* REVEAL */
-
-[data-footer-reveal] {
-    opacity: 0;
-    transform: translateY(10px);
-    transition: opacity .5s ease, transform .5s ease;
-    transition-delay: var(--d, 0ms);
-}
-
-[data-footer-reveal].is-visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* TABLET */
-
-@media (max-width: 800px) {
-    .dreamaz-trusted-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 10px;
-    }
-
-    .dreamaz-footer-main {
-        grid-template-columns: 1.5fr 1fr 1fr;
-        gap: 20px;
-    }
-}
-
-/* MOBILE */
-
-@media (max-width: 550px) {
-    .dreamaz-footer {
-        padding: 0 5%;
-    }
-
-    .dreamaz-trusted {
-        padding: 15px 0;
-    }
-
-    .trusted-heading {
-        margin-bottom: 10px;
-    }
-
-    .dreamaz-trusted-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 5px 10px;
-    }
-
-    .dreamaz-trusted-grid li {
-        height: 48px;
-    }
-
-    .dreamaz-trusted-grid img {
-        max-width: 125px;
-        height: 43px;
-    }
-
-    .dreamaz-footer-main {
-        padding: 23px 0;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 24px 15px;
-    }
-
-    .dreamaz-footer-intro {
-        grid-column: 1 / -1;
-        max-width: 100%;
-    }
-
-    .dreamaz-footer-intro h2 {
-        font-size: 22px;
-    }
-
-    .dreamaz-footer-description {
-        max-width: 100%;
-    }
-
-    .dreamaz-footer-group {
-        gap: 9px;
-    }
-
-    .dreamaz-footer-bottom {
-        min-height: 42px;
-        flex-wrap: wrap;
-        padding: 10px 0;
-    }
-
-    .dreamaz-footer-bottom p:nth-child(2) {
-        display: none;
-    }
-}
-
-/* SMALL PHONES */
-
-@media (max-width: 360px) {
-    .dreamaz-footer-main {
-        gap: 22px 10px;
-    }
-
-    .dreamaz-footer-group a {
-        font-size: 11px;
-    }
-
-    .dreamaz-footer-bottom p {
-        font-size: 9px;
-    }
-}
-
-/* ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-    [data-footer-reveal] {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
+.work-media-empty {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #6b7280;
+  font-size: 0.9rem;
 }

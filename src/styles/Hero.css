@@ -1,0 +1,213 @@
+.hero-slider {
+    position: relative;
+    width: 100%;
+    height: 90vh;
+    min-height: 500px;
+    overflow: hidden;
+    background: #0b0b12;
+    color: #fff;
+}
+
+/* Slides slide in from the right */
+.slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(8%);
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s;
+}
+
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.slide-media {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Slow zoom on the big image */
+.slide.active img.slide-media {
+    animation: zoom 7s ease-out both;
+}
+
+.slide-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.1) 65%);
+}
+
+/* Text and button at the bottom */
+.slide-content {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 70px;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px;
+    text-align: center;
+}
+
+/* Text appears one after another */
+.slide-content > * {
+    animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.slide-content > :nth-child(1) { animation-delay: 0.3s; }
+.slide-content > :nth-child(2) { animation-delay: 0.5s; }
+.slide-content > :nth-child(3) { animation-delay: 0.7s; }
+.slide-content > :nth-child(4) { animation-delay: 0.9s; }
+
+.slide-category {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.slide-content h1 {
+    margin: 12px 0;
+    color: #fff;
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    line-height: 1.1;
+}
+
+.slide-content p {
+    margin: 0 0 26px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    opacity: 0.9;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.explore-btn {
+    display: inline-block;
+    padding: 15px 38px;
+    border-radius: 999px;
+    background: #fff;
+    color: #111827;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.explore-btn:hover {
+    background: #4f46e5;
+    color: #fff;
+    box-shadow: 0 12px 30px rgba(79, 70, 229, 0.5);
+}
+
+/* Arrows */
+.arrow {
+    position: absolute;
+    top: 45%;
+    width: 52px;
+    height: 52px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.25);
+    color: #fff;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.arrow:hover {
+    background: #fff;
+    color: #111827;
+}
+
+.arrow.left { left: 20px; }
+.arrow.right { right: 20px; }
+
+/* Progress bars */
+.progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 28px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 20px;
+}
+
+.progress button {
+    flex: 0 1 46px;
+    height: 4px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    background: #fff;
+}
+
+.progress span.fill {
+    animation: fill linear forwards;
+}
+
+.hero-loading {
+    background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite linear;
+}
+
+.hero-empty {
+    padding: 80px 20px;
+    text-align: center;
+    color: #6b7280;
+}
+
+@keyframes zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.12); }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+}
+
+@keyframes fill {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+}
+
+@media (max-width: 600px) {
+    .arrow { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-slider,
+    .hero-slider * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+
