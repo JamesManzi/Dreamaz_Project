@@ -18,6 +18,10 @@ const PAGE_SIZE = 8;
 const SLIDE_TIME = 4000;
 const CATEGORIES = ["All Merch", "Fashion", "Accessories", "Prints"];
 
+// "Print", "prints " and "Prints" all count as the same category
+const normalize = (text) =>
+    String(text || "").trim().toLowerCase().replace(/ies$/, "y").replace(/s$/, "");
+
 // Tells whether an element is currently on screen
 function useInView() {
     const ref = useRef(null);
@@ -228,44 +232,33 @@ function ProductCard({ product, delay, isAdding, onAdd }) {
 
 function Merchs() {
     const [activeCategory, setActiveCategory] = useState("All Merch");
-    const [products, setProducts] = useState([]);
+    const [allProducts, setAllProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [count, setCount] = useState(PAGE_SIZE);
     const [addingProduct, setAddingProduct] = useState(null);
     const [toast, setToast] = useState(null);
 
-    // Load products
+    // Load all products once
     useEffect(() => {
         let mounted = true;
 
         const loadProducts = async () => {
-            setLoading(true);
-            setError("");
-
             try {
-                const category =
-                    activeCategory === "All Merch" ? "all" : activeCategory;
-
                 const res = await api.get("/getProducts", {
-                    params: { category }
+                    params: { category: "all" }
                 });
 
                 if (!mounted) return;
 
                 if (res.data.success) {
-                    setProducts(res.data.products || []);
+                    setAllProducts(res.data.products || []);
                 } else {
-                    setProducts([]);
                     setError(res.data.message || "Unable to load products.");
                 }
             } catch (err) {
                 console.error("Loading Products Error:", err);
-
-                if (mounted) {
-                    setProducts([]);
-                    setError("Failed to load products. Please try again.");
-                }
+                if (mounted) setError("Failed to load products. Please try again.");
             } finally {
                 if (mounted) setLoading(false);
             }
@@ -276,7 +269,15 @@ function Merchs() {
         return () => {
             mounted = false;
         };
-    }, [activeCategory]);
+    }, []);
+
+    // Filter by the selected tab
+    const products =
+        activeCategory === "All Merch"
+            ? allProducts
+            : allProducts.filter(
+                (product) => normalize(product.category) === normalize(activeCategory)
+            );
 
     // Hide the message after a few seconds
     useEffect(() => {
@@ -289,7 +290,6 @@ function Merchs() {
     const changeCategory = (category) => {
         if (category === activeCategory) return;
 
-        setLoading(true);
         setCount(PAGE_SIZE);
         setToast(null);
         setActiveCategory(category);

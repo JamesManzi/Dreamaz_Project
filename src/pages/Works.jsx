@@ -194,7 +194,7 @@ function Works() {
         );
 
         if (!("IntersectionObserver" in window)) {
-            elements.forEach((element) => element.classList.add("is-visible"));
+            elements.forEach((element) => (element.dataset.visible = "true"));
             return;
         }
 
@@ -202,7 +202,8 @@ function Works() {
             (entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
-                        entry.target.classList.add("is-visible");
+                        // A data attribute survives re-renders; an added class does not.
+                        entry.target.dataset.visible = "true";
                         const idx = Number(entry.target.dataset.projectIndex);
                         if (!Number.isNaN(idx) && entry.intersectionRatio >= 0.35) {
                             setActiveProjectIndex(idx);
