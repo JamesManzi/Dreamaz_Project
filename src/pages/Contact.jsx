@@ -13,6 +13,7 @@ import {
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import "../styles/Contact.css";
+import CustomCursor from "../components/CustomCursor";
 
 function Contact() {
     const [formData, setFormData] = useState({
@@ -87,7 +88,7 @@ function Contact() {
                                 <FaEnvelope />
                                 <span>
                                     <small>EMAIL US</small>
-                                    hello@dreamazink.com
+                                    dreamazink@gmail.com
                                 </span>
                             </a>
 
@@ -95,7 +96,7 @@ function Contact() {
                                 <FaPhone />
                                 <span>
                                     <small>CALL US</small>
-                                    +250 XXX XXX XXX
+                                    +250 788757321
                                 </span>
                             </a>
 
@@ -232,6 +233,7 @@ function Contact() {
             </main>
 
             <Footer />
+            <CustomCursor/>
         </div>
     );
 }

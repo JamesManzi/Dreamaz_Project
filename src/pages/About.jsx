@@ -1,37 +1,156 @@
-
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
     FaArrowRight,
-    FaArrowUpRightFromSquare,
-    FaPalette,
-    FaLightbulb,
-    FaHeart
+    FaArrowUpRightFromSquare
 } from "react-icons/fa6";
 
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import "../styles/About.css";
+import CustomCursor from "../components/CustomCursor";
 
-const contributors = [
+// ADD YOUR PEOPLE HERE.
+// Copy one line to add a person. The photos below are SAMPLES from randomuser.me.
+// Replace them with real photos before publishing.
+// If a photo is missing, the card shows the person's initials.
+const teams = [
     {
-        id: 1,
-        name: "Contributor Name",
-        role: "Founder & Creative Director",
-        image: "/DreamazImages/contributor1.jpg"
+        title: "Leadership",
+        note: "Guiding the vision and direction.",
+        members: [
+            { name: "Full Name", role: "Founder & Creative Director", image: "https://randomuser.me/api/portraits/women/21.jpg" },
+            { name: "Full Name", role: "Co-Founder", image: "https://randomuser.me/api/portraits/men/22.jpg" },
+            { name: "Full Name", role: "Operations Manager", image: "https://randomuser.me/api/portraits/women/23.jpg" }
+        ]
     },
     {
-        id: 2,
-        name: "Contributor Name",
-        role: "Artist & Designer",
-        image: "/DreamazImages/contributor2.jpg"
+        title: "Creative Team",
+        note: "Turning ideas into finished work.",
+        members: [
+            { name: "Full Name", role: "Artist & Designer", image: "https://randomuser.me/api/portraits/men/24.jpg" },
+            { name: "Full Name", role: "Painter", image: "https://randomuser.me/api/portraits/women/25.jpg" },
+            { name: "Full Name", role: "Illustrator", image: "https://randomuser.me/api/portraits/men/26.jpg" },
+            { name: "Full Name", role: "Fashion Designer", image: "https://randomuser.me/api/portraits/women/27.jpg" },
+            { name: "Full Name", role: "Graphic Designer", image: "https://randomuser.me/api/portraits/men/28.jpg" },
+            { name: "Full Name", role: "Photographer", image: "https://randomuser.me/api/portraits/women/29.jpg" },
+            { name: "Full Name", role: "Content Creator", image: "https://randomuser.me/api/portraits/men/30.jpg" },
+            { name: "Full Name", role: "Web Developer", image: "https://randomuser.me/api/portraits/women/31.jpg" }
+        ]
     },
     {
-        id: 3,
-        name: "Contributor Name",
-        role: "Creative Contributor",
-        image: "/DreamazImages/contributor3.jpg"
+        title: "Contributors & Supporters",
+        note: "Everyone else who helped make this possible.",
+        compact: true,
+        members: [
+            { name: "Full Name", role: "Contribution", image: "https://randomuser.me/api/portraits/men/32.jpg" },
+            { name: "Full Name", role: "Contribution", image: "https://randomuser.me/api/portraits/women/33.jpg" },
+            { name: "Full Name", role: "Contribution", image: "https://randomuser.me/api/portraits/men/34.jpg" },
+            { name: "Full Name", role: "Contribution", image: "https://randomuser.me/api/portraits/women/35.jpg" },
+            { name: "Full Name", role: "Contribution", image: "https://randomuser.me/api/portraits/men/36.jpg" },
+            { name: "Full Name", role: "Contribution", image: "https://randomuser.me/api/portraits/women/37.jpg" },
+            { name: "Full Name", role: "Contribution", image: "https://randomuser.me/api/portraits/men/38.jpg" },
+            { name: "Full Name", role: "Contribution", image: "https://randomuser.me/api/portraits/women/39.jpg" },
+            { name: "Full Name", role: "Contribution", image: "https://randomuser.me/api/portraits/men/40.jpg" },
+            { name: "Full Name", role: "Contribution", image: "https://randomuser.me/api/portraits/women/41.jpg" },
+            { name: "Full Name", role: "Contribution", image: "https://randomuser.me/api/portraits/men/42.jpg" },
+            { name: "Full Name", role: "Contribution", image: "https://randomuser.me/api/portraits/women/43.jpg" }
+        ]
     }
 ];
+
+// Fades content in when it scrolls into view.
+function Reveal({ children }) {
+    const ref = useRef(null);
+    const [visible, setVisible] = useState(false);
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setVisible(true);
+                    observer.disconnect();
+                }
+            },
+            { threshold: 0.15 }
+        );
+        observer.observe(ref.current);
+        return () => observer.disconnect();
+    }, []);
+
+    return (
+        <div ref={ref} className={visible ? "reveal visible" : "reveal"}>
+            {children}
+        </div>
+    );
+}
+
+const getInitials = (name) =>
+    name.split(" ").filter(Boolean).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
+
+function Person({ name, role, image, description = "Write a short description of this person and what they contributed." }) {
+    const [failed, setFailed] = useState(false);
+
+    return (
+        <article className="contributor-card">
+            <div className="contributor-image">
+                {image && !failed ? (
+                    <img src={image} alt={name} loading="lazy" onError={() => setFailed(true)} />
+                ) : (
+                    <span aria-hidden="true">{getInitials(name)}</span>
+                )}
+            </div>
+            <div className="contributor-info">
+                <h4>{name}</h4>
+                <span>{role}</span>
+                <p>{description}</p>
+            </div>
+        </article>
+    );
+}
+
+// Seven big images. Replace each link with your own artwork.
+const showcase = [
+    "Paintings", "Portraits", "Fashion", "Accessories", "Art Prints", "Collections", "Studio"
+].map((title, index) => ({ title, image: `https://picsum.photos/seed/dreamaz${index + 1}/1600/1000` }));
+
+function Showcase() {
+    const ref = useRef(null);
+    const [active, setActive] = useState(0);
+
+    useEffect(() => {
+        const onScroll = () => {
+            const { top, height } = ref.current.getBoundingClientRect();
+            const progress = Math.min(Math.max(-top / (height - window.innerHeight), 0), 1);
+            setActive(Math.min(Math.floor(progress * showcase.length), showcase.length - 1));
+        };
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
+        return () => {
+            window.removeEventListener("scroll", onScroll);
+            window.removeEventListener("resize", onScroll);
+        };
+    }, []);
+
+    return (
+        <section className="showcase" ref={ref} style={{ height: `${showcase.length * 100}vh` }}>
+            <div className="showcase-stage">
+                {showcase.map((slide, index) => (
+                    <figure key={slide.title} className={index === active ? "showcase-slide active" : "showcase-slide"}>
+                        <img src={slide.image} alt={slide.title} />
+                        <figcaption>
+                            <span>
+                                {String(index + 1).padStart(2, "0")} / {String(showcase.length).padStart(2, "0")}
+                            </span>
+                            <h2>{slide.title}</h2>
+                        </figcaption>
+                    </figure>
+                ))}
+            </div>
+        </section>
+    );
+}
 
 function About() {
     return (
@@ -75,6 +194,7 @@ function About() {
                         <span>WHO WE ARE</span>
                     </div>
 
+                    <Reveal>
                     <div className="about-story-content">
                         <h2>
                             Every creation begins
@@ -102,7 +222,11 @@ function About() {
                             </p>
                         </div>
                     </div>
+                    </Reveal>
                 </section>
+
+                {/* SHOWCASE */}
+                <Showcase />
 
                 {/* CONTRIBUTORS */}
                 <section className="about-contributors">
@@ -111,6 +235,7 @@ function About() {
                         <span>OUR CONTRIBUTORS</span>
                     </div>
 
+                    <Reveal>
                     <div className="contributors-heading">
                         <h2>
                             The people behind
@@ -124,153 +249,24 @@ function About() {
                             passion contribute to the Dreamaz Ink story.
                         </p>
                     </div>
+                    </Reveal>
 
-                    <div className="contributors-grid">
-                        {contributors.map((person) => (
-                            <article
-                                className="contributor-card"
-                                key={person.id}
-                            >
-                                <div className="contributor-image">
-                                    <img
-                                        src="./images/paint1.jpg"
-                                        alt={person.name}
-                                        loading="lazy"
-                                    />
-                                </div>
-
-                                <div className="contributor-info">
-                                    <div>
-                                        <h3>{person.name}</h3>
-                                        <span>{person.role}</span>
-                                    </div>
-
-                                    <span className="contributor-number">
-                                        {String(person.id).padStart(2, "0")}
-                                    </span>
-                                </div>
-                            </article>
-                        ))}
-                    </div>
-                </section>
-
-                {/* PHILOSOPHY */}
-                <section className="about-philosophy">
-                    <div className="about-philosophy-heading">
-                        <span>03 / WHAT WE BELIEVE</span>
-
-                        <h2>
-                            Creativity has
-                            <br />
-                            <i>no boundaries.</i>
-                        </h2>
-                    </div>
-
-                    <div className="about-values">
-                        <article className="about-value">
-                            <FaPalette />
-                            <span>01</span>
-                            <h3>Originality</h3>
-                            <p>
-                                Every idea deserves its own identity.
-                                We value creativity and unique expression.
-                            </p>
-                        </article>
-
-                        <article className="about-value">
-                            <FaLightbulb />
-                            <span>02</span>
-                            <h3>Innovation</h3>
-                            <p>
-                                We explore new perspectives and creative
-                                possibilities to bring ideas to life.
-                            </p>
-                        </article>
-
-                        <article className="about-value">
-                            <FaHeart />
-                            <span>03</span>
-                            <h3>Meaning</h3>
-                            <p>
-                                We believe the best creations communicate
-                                something and connect with people.
-                            </p>
-                        </article>
-                    </div>
-                </section>
-
-                {/* WHAT WE DO */}
-                <section className="about-services">
-                    <div className="about-section-label">
-                        <span>04 / OUR CREATIVE WORLD</span>
-                        <span>WHAT WE DO</span>
-                    </div>
-
-                    <div className="about-services-content">
-                        <h2>
-                            Different forms.
-                            <br />
-                            <i>One creative vision.</i>
-                        </h2>
-
-                        <p>
-                            Explore our creative collections and discover
-                            different expressions of art and design.
-                        </p>
-
-                        <div className="about-services-list">
-                            <div>
-                                <span>01</span>
-                                <h3>Paintings & Artwork</h3>
-                                <FaArrowUpRightFromSquare />
+                    {teams.map((team) => (
+                        <div className="contributor-team" key={team.title}>
+                            <div className="contributor-team-header">
+                                <h3>{team.title}</h3>
+                                <p>{team.note}</p>
                             </div>
 
-                            <div>
-                                <span>02</span>
-                                <h3>Fashion & Accessories</h3>
-                                <FaArrowUpRightFromSquare />
-                            </div>
-
-                            <div>
-                                <span>03</span>
-                                <h3>Art Prints</h3>
-                                <FaArrowUpRightFromSquare />
-                            </div>
-
-                            <div>
-                                <span>04</span>
-                                <h3>Creative Collections</h3>
-                                <FaArrowUpRightFromSquare />
+                            <div className={team.compact ? "contributors-grid compact" : "contributors-grid"}>
+                                {team.members.map((person, index) => (
+                                    <Reveal key={`${team.title}-${index}`}>
+                                        <Person {...person} />
+                                    </Reveal>
+                                ))}
                             </div>
                         </div>
-                    </div>
-                </section>
-
-                {/* MISSION AND VISION */}
-                <section className="about-purpose">
-                    <div>
-                        <span>05 / OUR MISSION</span>
-
-                        <h2>To make creativity meaningful.</h2>
-
-                        <p>
-                            To create and share original artistic expressions
-                            that inspire people, communicate ideas, and
-                            celebrate creativity.
-                        </p>
-                    </div>
-
-                    <div>
-                        <span>06 / OUR VISION</span>
-
-                        <h2>To inspire through art.</h2>
-
-                        <p>
-                            To grow into a recognized creative brand known
-                            for meaningful artistic expression, originality,
-                            and creative storytelling.
-                        </p>
-                    </div>
+                    ))}
                 </section>
 
                 {/* CTA */}
@@ -296,6 +292,7 @@ function About() {
             </main>
 
             <Footer />
+            <CustomCursor/>
         </div>
     );
 }

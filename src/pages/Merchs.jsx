@@ -12,6 +12,7 @@ import Navbar from "../components/Navbar";
 import api from "../api";
 import "../styles/Merchs.css";
 import Footer from "../components/Footer";
+import CustomCursor from "../components/CustomCursor";
 
 const PAGE_SIZE = 8;
 const SLIDE_TIME = 4000;
@@ -416,6 +417,7 @@ function Merchs() {
                 )}
             </main>
             <Footer/>
+            <CustomCursor/>
 
             {toast && (
                 <div className={`cart-toast ${toast.type}`} role="alert">

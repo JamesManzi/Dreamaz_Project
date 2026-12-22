@@ -17,6 +17,7 @@ import Hero from "../components/Hero";
 import { useMessage } from "../components/ShowMessage";
 import api from "../api";
 import "../styles/Works.css";
+import CustomCursor from "../components/CustomCursor";
 
 function isVideoFile(file) {
     const type = String(file?.type || "").toLowerCase();
@@ -882,6 +883,7 @@ function Works() {
             </section>
 
             <Footer />
+            <CustomCursor/>
         </div>
     );
 }
