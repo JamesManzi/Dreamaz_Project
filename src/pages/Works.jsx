@@ -112,41 +112,50 @@ function Works() {
 
     // Load all published trendings.
     useEffect(() => {
-        let isMounted = true;
+    let isMounted = true;
 
-        const loadTrendings = async () => {
-            try {
-                const res = await api.get("/loadTrendings");
+    const loadTrendings = async () => {
+        try {
+            const res = await api.get("/loadTrendings");
 
-                if (!isMounted) return;
+            if (!isMounted) return;
 
-                if (res.data?.success) {
-                    setTrendings(
-                        Array.isArray(res.data.trendings)
-                            ? res.data.trendings
-                            : []
-                    );
-                } else {
-                    showError(
-                        res.data?.message || "Unable to load creative works"
-                    );
-                }
-            } catch (error) {
-                if (!isMounted) return;
+            if (res.data?.success) {
+                const projects = Array.isArray(res.data.trendings)
+                    ? res.data.trendings
+                    : [];
 
-                console.error("Works loading error:", error);
-                showError("Failed to load creative works");
-            } finally {
-                if (isMounted) setLoading(false);
+                setTrendings(projects);
+            } else {
+                showError(
+                    res.data?.message || "Unable to load creative works"
+                );
             }
-        };
+        } catch (error) {
+            if (!isMounted) return;
 
-        loadTrendings();
+            console.error(
+                "Works loading error:",
+                error.response?.data || error.message
+            );
 
-        return () => {
-            isMounted = false;
-        };
-    }, [showError]);
+            showError(
+                error.response?.data?.message ||
+                "Failed to load creative works"
+            );
+        } finally {
+            if (isMounted) {
+                setLoading(false);
+            }
+        }
+    };
+
+    loadTrendings();
+
+    return () => {
+        isMounted = false;
+    };
+}, []);
 
     // Scroll progress bar across the portfolio section.
     useEffect(() => {
