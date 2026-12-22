@@ -2,7 +2,6 @@ import CustomCursor from "../components/CustomCursor";
 import Footer from "../components/Footer";
 import Hero from "../components/Hero";
 import Navbar from "../components/Navbar";
-import ProductCard from "../components/ProductCard";
 import "../styles/Home.css";
 
 function Home() {
@@ -11,7 +10,6 @@ function Home() {
             <Navbar />
             <main>
                 <Hero />
-                <ProductCard />
             </main>
             <Footer />
             <CustomCursor/>
