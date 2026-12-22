@@ -1,16 +1,20 @@
 import Footer from "../components/Footer";
 import Hero from "../components/Hero";
 import Navbar from "../components/Navbar";
-function Home(){
-  return(
-    <>
-    <div className="home=page">
-      <Navbar/>
-      <Hero/>
-      <Footer/>
-    </div>
-    </>
-  )
+import ProductCard from "../components/ProductCard";
+import "../styles/Home.css";
+
+function Home() {
+    return (
+        <div className="home-page">
+            <Navbar />
+            <main>
+                <Hero />
+                <ProductCard />
+            </main>
+            <Footer />
+        </div>
+    );
 }
 
 export default Home;
