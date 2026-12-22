@@ -426,3 +426,71 @@
         font-size: 35px;
     }
 }
+
+
+
+
+
+/* FORM FEEDBACK */
+
+.contact-response {
+    width: 100%;
+    padding: 14px 16px;
+    margin-top: 5px;
+    border-radius: 5px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.contact-response.success {
+    color: #176b38;
+    background: #e9f7ef;
+    border: 1px solid #b7e4c7;
+}
+
+.contact-response.error {
+    color: #b42318;
+    background: #fef0ef;
+    border: 1px solid #f5c2c0;
+}
+
+/* SUBMIT BUTTON */
+
+.contact-form button {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.contact-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.contact-form button:disabled:hover {
+    transform: none;
+}
+
+/* INPUT VALIDATION */
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #111;
+}
+
+.contact-form input:invalid:focus,
+.contact-form textarea:invalid:focus {
+    border-color: #d93025;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .contact-response {
+        font-size: 12px;
+        padding: 12px;
+    }
+}
