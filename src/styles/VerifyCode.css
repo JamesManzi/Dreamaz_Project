@@ -1,0 +1,123 @@
+
+.verify-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #f8f9fa;
+}
+
+.verify-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+    text-align: center;
+}
+
+.verify-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #f0f3f7;
+    color: #26384b;
+    font-size: 25px;
+}
+
+.verify-card h1 {
+    margin-bottom: 12px;
+    color: #26384b;
+}
+
+.verify-description {
+    color: #777;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.verify-email {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    color: #26384b;
+    overflow-wrap: anywhere;
+}
+
+.verify-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.verify-card label {
+    font-weight: 600;
+    color: #26384b;
+}
+
+.verify-card input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+    text-align: center;
+    font-size: 22px;
+    letter-spacing: 8px;
+}
+
+.verify-card input:focus {
+    border-color: #26384b;
+}
+
+.verify-card button {
+    padding: 14px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 7px;
+    background: #26384b;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.verify-card button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.verify-message {
+    margin-top: 18px;
+    color: #dc3545;
+    font-size: 14px;
+}
+
+.back-forgot {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 25px;
+    color: #26384b;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back-forgot:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .verify-card {
+        padding: 28px 20px;
+    }
+}

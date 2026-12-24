@@ -1497,9 +1497,9 @@ function ManageTrendings() {
                             </button>
                         </div>
                     </form>
-                    <CustomCursor/>
                 </div>
             )}
+            <CustomCursor/>
         </div>
     );
 }

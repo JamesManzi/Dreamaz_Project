@@ -29,7 +29,9 @@ import Contact from "./pages/Contact";
 import Hero from "./components/Hero";
 import Merchs from "./pages/Merchs";
 import Footer from "./components/Footer";
-
+import ForgotPassword from "./components/ForgotPassword";
+import ResetPassword from "./components/ResetPassword";
+import VerifyCode from "./components/VerifyCode";
 function App() {
     const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID?.trim();
 
@@ -75,6 +77,9 @@ console.log("Google Client ID loaded:", Boolean(googleClientId));
                     <Route path="/hero" element={<Hero/>}/>
                     <Route path="/merchs" element={<Merchs/>}/>
                     <Route path="/footer" element={<Footer/>}/>
+                    <Route path="/forgot-password" element={<ForgotPassword/>}/>
+                    <Route path="/reset-password" element={<ResetPassword/>}/>
+                    <Route path="/verify-code" element={<VerifyCode />} />
                 </Routes>
             </BrowserRouter>
         </GoogleOAuthProvider>

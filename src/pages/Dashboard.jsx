@@ -9,6 +9,7 @@ import api from "../api";
 import { useMessage } from "../components/ShowMessage";
 import "../styles/Dashboard.css";
 import Loading from "../components/Loading";
+import CustomCursor from "../components/CustomCursor";
 /* =========================================================
    ICON COMPONENT
 ========================================================= */
@@ -460,7 +461,7 @@ if (loading) {
 
     return (
         <>
-            <DashboardNavbar />
+            <DashboardNavbar/>
 
             <main className="client-dashboard">
 
@@ -848,6 +849,7 @@ if (loading) {
 
                 </section>
             </main>
+            <CustomCursor/>
 
             <Footer />
         </>

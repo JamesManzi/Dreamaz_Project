@@ -42,7 +42,7 @@
     height: 100%;
     background: var(--works-accent);
     transform-origin: left center;
-    transition: transform 0.12s linear;
+    transform: scaleX(0);
 }
 
 /* =========================================
@@ -98,7 +98,7 @@
     font-weight: 500;
 }
 
-.works-intro-content h2 span {
+.works-intro-content h2 em {
     font-family: Georgia, serif;
     font-weight: 400;
     font-style: italic;
@@ -201,6 +201,13 @@
     margin-bottom: 24px;
     scrollbar-width: thin;
     scrollbar-color: #bbb #eee;
+    position: sticky;
+    /* Raise this to your navbar height if the navbar is fixed */
+    top: var(--works-nav-offset, 0px);
+    z-index: 20;
+    padding-top: 12px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
 }
 
 .works-index-pill {
@@ -249,17 +256,11 @@
     padding: 80px 0;
     border-bottom: 1px solid var(--works-border);
     outline: none;
-
-    opacity: 0;
-    transform: translateY(45px);
-    transition:
-        opacity 0.85s ease,
-        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.work-project[data-visible] {
-    opacity: 1;
-    transform: translateY(0);
+.work-project:focus-visible {
+    outline: 2px solid var(--works-accent);
+    outline-offset: 6px;
 }
 
 .work-project.is-current {
@@ -314,6 +315,9 @@
 }
 
 .work-slide img {
+    /* translate/scale drive the parallax, transform drives the hover zoom */
+    translate: 0 var(--shift, 0%);
+    scale: 1.08;
     transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -598,7 +602,8 @@
     place-items: center;
 }
 
-.works-lightbox-stage img {
+.works-lightbox-stage img,
+.works-lightbox-stage video {
     max-width: 100%;
     max-height: 78vh;
     object-fit: contain;
@@ -637,6 +642,104 @@
     background: var(--works-accent);
     border-color: var(--works-accent);
 }
+
+/* =========================================
+   SCROLL ANIMATIONS
+========================================= */
+
+.works-page {
+    --works-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Fade and rise */
+.works-page [data-reveal]:not(.works-lines) {
+    opacity: 0;
+    translate: 0 34px;
+    transition:
+        opacity 0.9s ease,
+        translate 1s var(--works-ease),
+        gap 0.3s ease;
+}
+
+.works-page [data-reveal][data-visible]:not(.works-lines) {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.works-page .works-cta > p[data-reveal] {
+    transition-delay: 0.15s;
+}
+
+.works-page .works-cta > div[data-reveal] {
+    transition-delay: 0.28s;
+}
+
+/* Headlines slide up from behind a mask, one line at a time */
+.works-line {
+    display: block;
+    overflow: hidden;
+    /* room for descenders */
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+}
+
+.works-line > span {
+    display: block;
+    transform: translateY(110%);
+    transition: transform 1.1s var(--works-ease);
+}
+
+.works-line + .works-line > span {
+    transition-delay: 0.12s;
+}
+
+.works-lines[data-visible] .works-line > span {
+    transform: translateY(0);
+}
+
+/* Intro paragraph: words darken as you scroll */
+.works-scrub > span {
+    color: var(--works-black);
+    opacity: clamp(0.18, calc(var(--p, 0) * var(--n) - var(--i)), 1);
+}
+
+/* Project media: curtain wipe */
+.work-project-slider {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1.2s cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+.work-project-reverse .work-project-slider {
+    clip-path: inset(0 0 0 100%);
+}
+
+.work-project[data-visible] .work-project-slider {
+    clip-path: inset(0 0 0 0);
+}
+
+/* Project text: staggered entrance */
+.work-project-info > * {
+    opacity: 0;
+    translate: 0 28px;
+    transition:
+        opacity 0.7s ease,
+        translate 0.9s var(--works-ease),
+        background-color 0.25s ease,
+        color 0.25s ease,
+        gap 0.25s ease;
+}
+
+.work-project[data-visible] .work-project-info > * {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.work-project-info > :nth-child(1) { transition-delay: 0.25s; }
+.work-project-info > :nth-child(2) { transition-delay: 0.33s; }
+.work-project-info > :nth-child(3) { transition-delay: 0.41s; }
+.work-project-info > :nth-child(4) { transition-delay: 0.49s; }
+.work-project-info > :nth-child(5) { transition-delay: 0.57s; }
+.work-project-info > :nth-child(6) { transition-delay: 0.65s; }
 
 /* =========================================
    LOADING / EMPTY STATES
@@ -728,7 +831,7 @@
     font-weight: 500;
 }
 
-.works-cta h2 span {
+.works-cta h2 em {
     color: #aaa;
     font-family: Georgia, serif;
     font-style: italic;
@@ -871,8 +974,28 @@
         transition-duration: 0.01ms !important;
     }
 
-    .work-project {
+    .works-page [data-reveal]:not(.works-lines),
+    .work-project-info > * {
         opacity: 1;
+        translate: none;
+        transition-delay: 0s !important;
+    }
+
+    .works-line > span {
         transform: none;
+        transition-delay: 0s !important;
+    }
+
+    .work-project .work-project-slider {
+        clip-path: none;
+    }
+
+    .work-slide img {
+        translate: none;
+        scale: 1;
+    }
+
+    .works-scrub > span {
+        opacity: 1;
     }
 }

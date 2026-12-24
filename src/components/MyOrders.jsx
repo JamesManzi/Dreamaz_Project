@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api";
 import "../styles/MyOrders.css";
+import CustomCursor from "./CustomCursor";
 
 const MyOrders = () => {
   const navigate = useNavigate();
@@ -156,7 +157,7 @@ const MyOrders = () => {
                   </div>
                 ))}
               </div>
-
+              <CustomCursor/>
               <div className="order-card-footer">
                 <span>
                   Delivering to: {order.shippingAddress?.city || "Address unavailable"}
@@ -165,7 +166,9 @@ const MyOrders = () => {
               </div>
             </div>
           ))}
+
         </div>
+        
       )}
     </div>
   );

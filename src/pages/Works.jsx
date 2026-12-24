@@ -93,6 +93,54 @@ function formatNumber(number) {
     return String(number).padStart(2, "0");
 }
 
+const INTRO_TEXT =
+    "Every creation has a story. Every detail has a purpose. Discover a collection of creative works where imagination, artistic expression and distinctive design come together.";
+
+const prefersReducedMotion = () =>
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+
+const clamp = (value, min = 0, max = 1) => Math.min(Math.max(value, min), max);
+
+// Counts up once the number scrolls into view.
+function CountUp({ value }) {
+    const [shown, setShown] = useState(0);
+    const ref = useRef(null);
+
+    useEffect(() => {
+        const el = ref.current;
+        if (!el || !value) {
+            setShown(value);
+            return;
+        }
+        if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
+            setShown(value);
+            return;
+        }
+
+        let frame = 0;
+        const observer = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) return;
+            observer.disconnect();
+
+            const start = performance.now();
+            const tick = (now) => {
+                const t = clamp((now - start) / 1200);
+                setShown(Math.round(value * (1 - Math.pow(1 - t, 3))));
+                if (t < 1) frame = requestAnimationFrame(tick);
+            };
+            frame = requestAnimationFrame(tick);
+        });
+        observer.observe(el);
+
+        return () => {
+            observer.disconnect();
+            cancelAnimationFrame(frame);
+        };
+    }, [value]);
+
+    return <strong ref={ref}>{formatNumber(shown)}</strong>;
+}
+
 function Works() {
     const [trendings, setTrendings] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -103,11 +151,16 @@ function Works() {
         () => new Set()
     );
     const [activeProjectIndex, setActiveProjectIndex] = useState(0);
-    const [scrollProgress, setScrollProgress] = useState(0);
+    const [hoveredProject, setHoveredProject] = useState(null);
     const [lightbox, setLightbox] = useState(null); // { projectTitle, media, index }
 
     const { showError } = useMessage();
+    const pageRef = useRef(null);
     const collectionRef = useRef(null);
+    const progressRef = useRef(null);
+    const introTextRef = useRef(null);
+    const indexStripRef = useRef(null);
+    const closeButtonRef = useRef(null);
     const touchStartRef = useRef({});
     const videoRefs = useRef({});
 
@@ -158,39 +211,82 @@ function Works() {
     };
 }, []);
 
-    // Scroll progress bar across the portfolio section.
+    // One animation frame loop for everything that follows the scroll position.
+    // It writes straight to the DOM, so scrolling does not re-render the page.
     useEffect(() => {
-        const updateProgress = () => {
-            const el = collectionRef.current;
-            if (!el) return;
+        let frame = 0;
+        const reduced = prefersReducedMotion();
 
-            const rect = el.getBoundingClientRect();
+        const update = () => {
+            frame = 0;
             const viewportH = window.innerHeight || 1;
-            const total = rect.height - viewportH;
-            if (total <= 0) {
-                setScrollProgress(0);
-                return;
+            const collection = collectionRef.current;
+
+            if (collection && progressRef.current) {
+                const rect = collection.getBoundingClientRect();
+                const total = rect.height - viewportH;
+                const progress = total > 0 ? clamp(-rect.top / total) : 0;
+                progressRef.current.style.transform = `scaleX(${progress})`;
             }
-            const current = Math.min(Math.max(-rect.top, 0), total);
-            setScrollProgress(current / total);
+
+            // Intro paragraph lights up word by word.
+            const intro = introTextRef.current;
+            if (intro && !reduced) {
+                const top = intro.getBoundingClientRect().top;
+                const progress = clamp(
+                    (viewportH * 0.9 - top) / (viewportH * 0.45)
+                );
+                intro.style.setProperty("--p", progress.toFixed(3));
+            }
+
+            // Image parallax, and the project closest to the screen centre.
+            let closest = -1;
+            let closestDistance = Infinity;
+
+            collection
+                ?.querySelectorAll(".work-project")
+                .forEach((project, index) => {
+                    const rect = project.getBoundingClientRect();
+                    const offset = rect.top + rect.height / 2 - viewportH / 2;
+
+                    if (Math.abs(offset) < closestDistance) {
+                        closest = index;
+                        closestDistance = Math.abs(offset);
+                    }
+
+                    if (!reduced) {
+                        const ratio = clamp(offset / viewportH, -1, 1);
+                        project.style.setProperty(
+                            "--shift",
+                            `${(ratio * -3).toFixed(2)}%`
+                        );
+                    }
+                });
+
+            if (closest >= 0) setActiveProjectIndex(closest);
         };
 
-        updateProgress();
-        window.addEventListener("scroll", updateProgress, { passive: true });
-        window.addEventListener("resize", updateProgress);
+        const requestUpdate = () => {
+            if (!frame) frame = requestAnimationFrame(update);
+        };
+
+        update();
+        window.addEventListener("scroll", requestUpdate, { passive: true });
+        window.addEventListener("resize", requestUpdate);
 
         return () => {
-            window.removeEventListener("scroll", updateProgress);
-            window.removeEventListener("resize", updateProgress);
+            cancelAnimationFrame(frame);
+            window.removeEventListener("scroll", requestUpdate);
+            window.removeEventListener("resize", requestUpdate);
         };
-    }, [trendings.length, loading]);
+    }, [trendings, loading]);
 
-    // Reveal each project and track active index as visitors scroll.
+    // Reveal elements marked with data-reveal (and each project) on scroll.
     useEffect(() => {
-        if (loading || !collectionRef.current) return;
+        if (!pageRef.current) return;
 
         const elements = Array.from(
-            collectionRef.current.querySelectorAll(".work-project")
+            pageRef.current.querySelectorAll("[data-reveal], .work-project")
         );
 
         if (!("IntersectionObserver" in window)) {
@@ -201,26 +297,64 @@ function Works() {
         const observer = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        // A data attribute survives re-renders; an added class does not.
-                        entry.target.dataset.visible = "true";
-                        const idx = Number(entry.target.dataset.projectIndex);
-                        if (!Number.isNaN(idx) && entry.intersectionRatio >= 0.35) {
-                            setActiveProjectIndex(idx);
-                        }
-                    }
+                    if (!entry.isIntersecting) return;
+                    // A data attribute survives re-renders; an added class does not.
+                    entry.target.dataset.visible = "true";
+                    observer.unobserve(entry.target);
                 });
             },
-            {
-                threshold: [0.12, 0.35, 0.6],
-                rootMargin: "0px 0px -30px 0px"
-            }
+            { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
         );
 
         elements.forEach((element) => observer.observe(element));
 
         return () => observer.disconnect();
     }, [trendings, loading]);
+
+    // Keep the active pill visible inside the jump strip.
+    useEffect(() => {
+        const strip = indexStripRef.current;
+        const pill = strip?.children[activeProjectIndex];
+        if (!pill) return;
+
+        strip.scrollTo({
+            left:
+                pill.offsetLeft -
+                (strip.clientWidth - pill.offsetWidth) / 2,
+            behavior: prefersReducedMotion() ? "auto" : "smooth"
+        });
+    }, [activeProjectIndex]);
+
+    // A video must not keep playing after its slide moves out of view.
+    useEffect(() => {
+        trendings.forEach((item, index) => {
+            const id = item._id || item.id || `work-${index}`;
+            const current = slideIndexes[id] || 0;
+
+            getTrendingMedia(item).forEach((file, fileIndex) => {
+                if (fileIndex !== current || lightbox) {
+                    videoRefs.current[file.id]?.pause();
+                }
+            });
+        });
+    }, [slideIndexes, trendings, lightbox]);
+
+    // Lock page scrolling and move focus into the viewer while it is open.
+    const isLightboxOpen = Boolean(lightbox);
+
+    useEffect(() => {
+        if (!isLightboxOpen) return;
+
+        const previousOverflow = document.body.style.overflow;
+        const previousFocus = document.activeElement;
+        document.body.style.overflow = "hidden";
+        closeButtonRef.current?.focus();
+
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            previousFocus?.focus?.({ preventScroll: true });
+        };
+    }, [isLightboxOpen]);
 
     const changeSlide = useCallback((projectId, direction, totalFiles) => {
         if (totalFiles <= 1) return;
@@ -249,7 +383,7 @@ function Works() {
                 trendings.forEach((item, index) => {
                     const id = item._id || item.id || `work-${index}`;
                     if (index !== activeProjectIndex) return;
-                    if (pausedSliders.has(id)) return;
+                    if (pausedSliders.has(id) || hoveredProject === id) return;
 
                     const media = getTrendingMedia(item);
                     if (media.length <= 1) return;
@@ -268,7 +402,7 @@ function Works() {
         }, 5500);
 
         return () => window.clearInterval(interval);
-    }, [activeProjectIndex, lightbox, loading, pausedSliders, trendings]);
+    }, [activeProjectIndex, hoveredProject, lightbox, loading, pausedSliders, trendings]);
 
     // Keyboard navigation when lightbox is open.
     useEffect(() => {
@@ -337,18 +471,21 @@ function Works() {
         const el = collectionRef.current?.querySelector(
             `[data-project-index="${index}"]`
         );
-        el?.scrollIntoView({ behavior: "smooth", block: "center" });
+        el?.scrollIntoView({
+            behavior: prefersReducedMotion() ? "auto" : "smooth",
+            block: "center"
+        });
     };
 
     return (
-        <div className="works-page">
+        <div className="works-page" ref={pageRef}>
             <Navbar />
 
             {/* Top Scroll Progress Rail */}
             <div className="works-progress-rail" aria-hidden="true">
                 <div
                     className="works-progress-fill"
-                    style={{ transform: `scaleX(${scrollProgress})` }}
+                    ref={progressRef}
                 />
             </div>
 
@@ -357,27 +494,37 @@ function Works() {
 
             {/* INTRODUCTION */}
             <section className="works-intro">
-                <div className="works-intro-label">
+                <div className="works-intro-label" data-reveal>
                     <span>01 / OUR CREATIVE WORLD</span>
                     <span className="works-intro-line" />
                 </div>
 
                 <div className="works-intro-content">
-                    <span className="works-overline">
+                    <span className="works-overline" data-reveal>
                         BEYOND ORDINARY CREATION
                     </span>
 
-                    <h2>
-                        Ideas become art.
-                        <br />
-                        Art becomes <span>stories.</span>
+                    <h2 className="works-lines" data-reveal>
+                        <span className="works-line">
+                            <span>Ideas become art.</span>
+                        </span>
+                        <span className="works-line">
+                            <span>
+                                Art becomes <em>stories.</em>
+                            </span>
+                        </span>
                     </h2>
 
-                    <p>
-                        Every creation has a story. Every detail has a
-                        purpose. Discover a collection of creative works
-                        where imagination, artistic expression and
-                        distinctive design come together.
+                    <p
+                        className="works-scrub"
+                        ref={introTextRef}
+                        style={{ "--n": INTRO_TEXT.split(" ").length }}
+                    >
+                        {INTRO_TEXT.split(" ").map((word, i) => (
+                            <span key={i} style={{ "--i": i }}>
+                                {word}{" "}
+                            </span>
+                        ))}
                     </p>
 
                     <Link to="/about" className="works-text-link">
@@ -390,7 +537,7 @@ function Works() {
             {/* COLLECTION */}
             <section className="works-collection" ref={collectionRef}>
                 <div className="works-collection-heading">
-                    <div>
+                    <div data-reveal>
                         <span className="works-section-label">
                             02 / THE PORTFOLIO
                         </span>
@@ -405,8 +552,8 @@ function Works() {
                         </p>
                     </div>
 
-                    <div className="works-total">
-                        <strong>{formatNumber(trendings.length)}</strong>
+                    <div className="works-total" data-reveal>
+                        <CountUp value={trendings.length} />
                         <span>CREATIVE PROJECTS</span>
                     </div>
                 </div>
@@ -414,6 +561,7 @@ function Works() {
                 {!loading && trendings.length > 1 && (
                     <nav
                         className="works-index-strip"
+                        ref={indexStripRef}
                         aria-label="Jump to project"
                     >
                         {trendings.map((item, idx) => (
@@ -483,20 +631,8 @@ function Works() {
                                             changeSlide(id, -1, media.length);
                                         }
                                     }}
-                                    onMouseEnter={() =>
-                                        setPausedSliders((prev) => {
-                                            const next = new Set(prev);
-                                            next.add(id);
-                                            return next;
-                                        })
-                                    }
-                                    onMouseLeave={() =>
-                                        setPausedSliders((prev) => {
-                                            const next = new Set(prev);
-                                            next.delete(id);
-                                            return next;
-                                        })
-                                    }
+                                    onMouseEnter={() => setHoveredProject(id)}
+                                    onMouseLeave={() => setHoveredProject(null)}
                                 >
                                     {/* MEDIA SLIDER */}
                                     <div
@@ -801,6 +937,7 @@ function Works() {
                     >
                         <button
                             type="button"
+                            ref={closeButtonRef}
                             className="works-lightbox-close"
                             onClick={() => setLightbox(null)}
                             aria-label="Close viewer"
@@ -809,12 +946,24 @@ function Works() {
                         </button>
 
                         <div className="works-lightbox-stage">
-                            <img
-                                src={lightbox.media[lightbox.index]?.url}
-                                alt={`${lightbox.projectTitle} - slide ${
-                                    lightbox.index + 1
-                                }`}
-                            />
+                            {lightbox.media[lightbox.index]?.kind ===
+                            "video" ? (
+                                <video
+                                    key={lightbox.media[lightbox.index].id}
+                                    src={lightbox.media[lightbox.index].url}
+                                    controls
+                                    autoPlay
+                                    playsInline
+                                />
+                            ) : (
+                                <img
+                                    key={lightbox.media[lightbox.index]?.id}
+                                    src={lightbox.media[lightbox.index]?.url}
+                                    alt={`${lightbox.projectTitle} - slide ${
+                                        lightbox.index + 1
+                                    }`}
+                                />
+                            )}
                         </div>
 
                         <div className="works-lightbox-bar">
@@ -862,25 +1011,32 @@ function Works() {
 
             {/* CLOSING SECTION */}
             <section className="works-cta">
-                <span className="works-section-label">
+                <span className="works-section-label" data-reveal>
                     03 / CREATE WITH US
                 </span>
 
-                <h2>
-                    Every great idea
-                    <br />
-                    deserves to be <span>seen.</span>
+                <h2 className="works-lines" data-reveal>
+                    <span className="works-line">
+                        <span>Every great idea</span>
+                    </span>
+                    <span className="works-line">
+                        <span>
+                            deserves to be <em>seen.</em>
+                        </span>
+                    </span>
                 </h2>
 
-                <p>
+                <p data-reveal>
                     Have a creative project in mind? Let's bring your
                     ideas to life through art, design and imagination.
                 </p>
 
-                <Link to="/contact" className="works-cta-button">
+                <div data-reveal>
+                    <Link to="/contact" className="works-cta-button">
                     Let's talk about your project
                     <FaArrowRight />
                 </Link>
+                </div>
             </section>
 
             <Footer />
