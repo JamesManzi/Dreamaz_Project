@@ -252,7 +252,6 @@ function BuyerProfile() {
 
     return (
         <>
-            <DashboardNavbar />
 
             <main className="buyer-profile-page">
                 <div className="profile-container">

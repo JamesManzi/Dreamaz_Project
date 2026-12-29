@@ -356,8 +356,6 @@ function BuyerOrders() {
     return (
         <div className="buyer-orders-page">
 
-            <DashboardNavbar />
-
             <main className="buyer-orders-main">
 
                 {/* PAGE HEADER */}

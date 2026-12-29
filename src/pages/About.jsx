@@ -5,7 +5,6 @@ import {
     FaArrowUpRightFromSquare
 } from "react-icons/fa6";
 
-import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import "../styles/About.css";
 import CustomCursor from "../components/CustomCursor";
