@@ -2,6 +2,7 @@
 import { NavLink,useNavigate } from "react-router-dom";
 import "../styles/Navbar.css";
 const links=[
+  {name:"Dashboard",path:"/dashboard"},
   {name:"Home",path:"/"},
   {name:"Merchs",path:"/merchs"},
   {name:"Works",path:"/works"},

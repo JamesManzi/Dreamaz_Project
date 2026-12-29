@@ -15,7 +15,7 @@ import {
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import CustomCursor from "../components/CustomCursor";
-
+import api from "../api";
 import "../styles/Contact.css";
 
 function Contact() {
@@ -43,37 +43,27 @@ function Contact() {
     };
 
     // Submit contact form
-    const handleSubmit = async (e) => {
-        e.preventDefault();
+    
+const handleSubmit = async (e) => {
+    e.preventDefault();
 
-        if (loading) return;
+    if (loading) return;
 
-        setLoading(true);
-        setResponseMessage("");
+    setLoading(true);
+    setResponseMessage("");
 
-        try {
+    try {
+        const response = await api.post("/contact", {
+            name: formData.name.trim(),
+            email: formData.email.trim(),
+            subject: formData.subject.trim(),
+            projectType: formData.projectType,
+            message: formData.message.trim()
+        });
 
-            await emailjs.send(
-                "YOUR_SERVICE_ID",
-                "YOUR_TEMPLATE_ID",
-                {
-                    name: formData.name,
-                    email: formData.email,
-                    subject: formData.subject,
-                    projectType: formData.projectType,
-                    message: formData.message,
-                    to_email: "dreamazink@gmail.com"
-                },
-                {
-                    publicKey: "YOUR_PUBLIC_KEY"
-                }
-            );
-
+        if (response.data.success) {
             setResponseType("success");
-
-            setResponseMessage(
-                "Thank you for contacting Dreamaz Ink! Your message has been sent successfully."
-            );
+            setResponseMessage(response.data.message);
 
             setFormData({
                 name: "",
@@ -82,26 +72,25 @@ function Contact() {
                 projectType: "",
                 message: ""
             });
-
-        } catch (error) {
-
-            console.error("EmailJS Error:", error);
-
-            setResponseType("error");
-
-            setResponseMessage(
-                "Sorry, we could not send your message. Please try again later."
-            );
-
-        } finally {
-            setLoading(false);
         }
-    };
+
+    } catch (error) {
+        console.error("Contact form error:", error);
+
+        setResponseType("error");
+
+        setResponseMessage(
+            error.response?.data?.message ||
+            "Sorry, we could not send your message. Please try again."
+        );
+
+    } finally {
+        setLoading(false);
+    }
+};
 
     return (
         <div className="contact-page">
-
-            <Navbar />
 
             <main>
 

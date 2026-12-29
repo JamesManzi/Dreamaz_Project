@@ -1,22 +1,31 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Eye, EyeOff } from "lucide-react";
 import api from "../api";
 import { useMessage } from "./ShowMessage";
 import Footer from "./Footer";
-import "../styles/BuyerProfile.css";
 import DashboardNavbar from "./DashboardNavbar";
+import "../styles/BuyerProfile.css";
+
 function BuyerProfile() {
     const navigate = useNavigate();
     const { showSuccess, showError } = useMessage();
 
     const [user, setUser] = useState({});
+
     const [formData, setFormData] = useState({
         username: "",
         email: "",
-        phone: "",
-        address: "",
-        bio: ""
+        currentPassword: "",
+        password: "",
+        confirmPassword: ""
+    });
+
+    const [showPasswords, setShowPasswords] = useState({
+        currentPassword: false,
+        password: false,
+        confirmPassword: false
     });
 
     const [loading, setLoading] = useState(true);
@@ -25,6 +34,7 @@ function BuyerProfile() {
 
     const token = localStorage.getItem("token");
 
+    // Fetch buyer profile
     useEffect(() => {
         const fetchProfile = async () => {
             if (!token || !localStorage.getItem("userId")) {
@@ -43,22 +53,26 @@ function BuyerProfile() {
                     const profile = res.data.user;
 
                     setUser(profile);
+
                     setFormData({
                         username: profile.username || "",
                         email: profile.email || "",
-                        phone: profile.phone || "",
-                        address: profile.address || "",
-                        bio: profile.bio || ""
+                        currentPassword: "",
+                        password: "",
+                        confirmPassword: ""
                     });
                 } else {
                     showError("Unable to find your profile.");
                 }
+
             } catch (error) {
                 console.error("Profile loading error:", error);
+
                 showError(
                     error.response?.data?.message ||
                     "Failed to load your profile."
                 );
+
             } finally {
                 setLoading(false);
             }
@@ -67,6 +81,7 @@ function BuyerProfile() {
         fetchProfile();
     }, [navigate, token]);
 
+    // Handle input changes
     const handleChange = (e) => {
         const { name, value } = e.target;
 
@@ -76,33 +91,100 @@ function BuyerProfile() {
         }));
     };
 
-    const handleCancel = () => {
+    // Toggle individual password visibility
+    const togglePassword = (field) => {
+        setShowPasswords(prev => ({
+            ...prev,
+            [field]: !prev[field]
+        }));
+    };
+
+    // Reset password visibility
+    const resetPasswordVisibility = () => {
+        setShowPasswords({
+            currentPassword: false,
+            password: false,
+            confirmPassword: false
+        });
+    };
+
+    // Reset form
+    const resetForm = () => {
         setFormData({
             username: user.username || "",
             email: user.email || "",
-            phone: user.phone || "",
-            address: user.address || "",
-            bio: user.bio || ""
+            currentPassword: "",
+            password: "",
+            confirmPassword: ""
         });
 
+        resetPasswordVisibility();
+    };
+
+    // Cancel editing
+    const handleCancel = () => {
+        resetForm();
         setEditing(false);
     };
 
+    // Save account information
     const handleSave = async (e) => {
         e.preventDefault();
 
         if (!formData.username.trim() || !formData.email.trim()) {
-            showError("Name and email are required.");
+            showError("Username and email are required.");
             return;
+        }
+
+        const changingPassword =
+            Boolean(
+                formData.currentPassword ||
+                formData.password ||
+                formData.confirmPassword
+            );
+
+        // Validate password changes
+        if (changingPassword) {
+
+            if (!formData.currentPassword) {
+                showError("Enter your current password.");
+                return;
+            }
+
+            if (!formData.password) {
+                showError("Enter your new password.");
+                return;
+            }
+
+            if (formData.password.length < 6) {
+                showError("Password must contain at least 6 characters.");
+                return;
+            }
+
+            if (formData.password !== formData.confirmPassword) {
+                showError("New passwords do not match.");
+                return;
+            }
         }
 
         try {
             setSaving(true);
 
-            // Change this endpoint to match your backend route.
+            // Only send permitted account fields
+            const updateData = {
+                username: formData.username.trim(),
+                email: formData.email.trim()
+            };
+
+            // Include password only when changing it
+            if (changingPassword) {
+                updateData.currentPassword = formData.currentPassword;
+                updateData.password = formData.password;
+            }
+
             const res = await api.put(
                 "/updateBuyer",
-                formData,
+                updateData,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -111,47 +193,52 @@ function BuyerProfile() {
             );
 
             if (res.data.success) {
-                const updatedUser = res.data.user || {
-                    ...user,
-                    ...formData
-                };
+
+                const updatedUser = {
+    ...user,
+    username: res.data.updatedUser.username,
+    email: res.data.updatedUser.email
+};
 
                 setUser(updatedUser);
+
                 setFormData({
-                    username: updatedUser.username || "",
-                    email: updatedUser.email || "",
-                    phone: updatedUser.phone || "",
-                    address: updatedUser.address || "",
-                    bio: updatedUser.bio || ""
+                    username: updatedUser.username,
+                    email: updatedUser.email,
+                    currentPassword: "",
+                    password: "",
+                    confirmPassword: ""
                 });
 
+                resetPasswordVisibility();
                 setEditing(false);
-                showSuccess("Your profile has been updated successfully.");
+
+                showSuccess("Account updated successfully.");
+
             } else {
-                showError(res.data.message || "Profile update failed.");
+                showError(
+                    res.data.message || "Account update failed."
+                );
             }
+
         } catch (error) {
             console.error("Profile update error:", error);
+
             showError(
                 error.response?.data?.message ||
-                "Unable to update your profile."
+                "Unable to update your account."
             );
+
         } finally {
             setSaving(false);
         }
     };
 
-    const completionFields = [
-        user.username,
-        user.email,
-        user.phone,
-        user.address,
-        user.bio
-    ];
-
+    // Account completion
     const completion = Math.round(
-        completionFields.filter(value => value && String(value).trim()).length /
-        completionFields.length * 100
+        [user.username, user.email].filter(
+            value => value && String(value).trim()
+        ).length / 2 * 100
     );
 
     if (loading) {
@@ -170,89 +257,125 @@ function BuyerProfile() {
             <main className="buyer-profile-page">
                 <div className="profile-container">
 
+                    {/* Page Heading */}
                     <div className="profile-page-heading">
                         <div>
                             <span>MY ACCOUNT</span>
-                            <h1>My Profile</h1>
-                            <p>Manage your personal information and account details.</p>
+                            <h1>Account Settings</h1>
+                            <p>
+                                Manage your username, email and password.
+                            </p>
                         </div>
 
                         {!editing && (
                             <button
+                                type="button"
                                 className="edit-profile-btn"
-                                onClick={() => setEditing(true)}
+                                onClick={() => {
+                                    resetForm();
+                                    setEditing(true);
+                                }}
                             >
-                                ✎ Edit Profile
+                                ✎ Edit Account
                             </button>
                         )}
                     </div>
 
                     <div className="profile-layout">
 
-                        {/* Profile sidebar */}
+                        {/* Profile Sidebar */}
                         <aside className="profile-sidebar">
+
                             <div className="profile-avatar">
-                                {(user.username || "U").charAt(0).toUpperCase()}
+                                {(user.username || "U")
+                                    .charAt(0)
+                                    .toUpperCase()}
                             </div>
 
                             <h2>{user.username || "Customer"}</h2>
-                            <p>{user.email || "No email available"}</p>
+
+                            <p>
+                                {user.email || "No email available"}
+                            </p>
 
                             <div className="profile-status">
                                 <span></span>
                                 Active Account
                             </div>
 
+                            {/* Account Completion */}
                             <div className="profile-completion">
+
                                 <div className="completion-heading">
-                                    <span>Profile completion</span>
+                                    <span>Account completion</span>
                                     <strong>{completion}%</strong>
                                 </div>
 
                                 <div className="completion-track">
                                     <div
                                         className="completion-fill"
-                                        style={{ width: `${completion}%` }}
+                                        style={{
+                                            width: `${completion}%`
+                                        }}
                                     ></div>
                                 </div>
 
                                 <small>
-                                    Complete your information to improve your account.
+                                    Keep your account information updated.
                                 </small>
+
                             </div>
 
+                            {/* Sidebar Navigation */}
                             <div className="profile-sidebar-links">
+
                                 <button
+                                    type="button"
                                     className="selected"
                                     onClick={() => window.scrollTo({
                                         top: 0,
                                         behavior: "smooth"
                                     })}
                                 >
-                                    <span>♙</span> Personal Information
+                                    <span>♙</span>
+                                    Account Settings
                                 </button>
 
-                                <button onClick={() => navigate("/cart")}>
-                                    <span>🛒</span> My Cart
+                                <button
+                                    type="button"
+                                    onClick={() => navigate("/cart")}
+                                >
+                                    <span>🛒</span>
+                                    My Cart
                                 </button>
 
-                                <button onClick={() => navigate("/orders")}>
-                                    <span>▤</span> My Orders
+                                <button
+                                    type="button"
+                                    onClick={() => navigate("/orders")}
+                                >
+                                    <span>▤</span>
+                                    My Orders
                                 </button>
 
-                                <button onClick={() => navigate("/products")}>
-                                    <span>⌕</span> Browse Artworks
+                                <button
+                                    type="button"
+                                    onClick={() => navigate("/products")}
+                                >
+                                    <span>⌕</span>
+                                    Browse Artworks
                                 </button>
+
                             </div>
                         </aside>
 
-                        {/* Main profile form */}
+                        {/* Account Details */}
                         <section className="profile-details">
+
                             <div className="profile-details-heading">
                                 <div>
-                                    <h2>Personal Information</h2>
+                                    <h2>Account Information</h2>
                                     <p>
-                                        Update your details and how we can contact you.
+                                        Update your account credentials.
                                     </p>
                                 </div>
 
@@ -262,74 +385,188 @@ function BuyerProfile() {
                             </div>
 
                             <form onSubmit={handleSave}>
+
                                 <div className="profile-form-grid">
 
+                                    {/* Username */}
                                     <div className="profile-field">
-                                        <label>Full Name</label>
+                                        <label htmlFor="username">
+                                            Username
+                                        </label>
+
                                         <input
                                             type="text"
+                                            id="username"
                                             name="username"
                                             value={formData.username}
                                             onChange={handleChange}
-                                            disabled={!editing}
-                                            placeholder="Enter your full name"
+                                            disabled={!editing || saving}
+                                            placeholder="Enter your username"
+                                            autoComplete="username"
                                             required
                                         />
                                     </div>
 
+                                    {/* Email */}
                                     <div className="profile-field">
-                                        <label>Email Address</label>
+                                        <label htmlFor="email">
+                                            Email Address
+                                        </label>
+
                                         <input
                                             type="email"
+                                            id="email"
                                             name="email"
                                             value={formData.email}
                                             onChange={handleChange}
-                                            disabled={!editing}
+                                            disabled={!editing || saving}
                                             placeholder="Enter your email"
+                                            autoComplete="email"
                                             required
                                         />
                                     </div>
 
-                                    <div className="profile-field">
-                                        <label>Phone Number</label>
-                                        <input
-                                            type="tel"
-                                            name="phone"
-                                            value={formData.phone}
-                                            onChange={handleChange}
-                                            disabled={!editing}
-                                            placeholder="+250 7XX XXX XXX"
-                                        />
-                                    </div>
+                                    {/* Password Section */}
+                                    {editing && (
+                                        <>
+                                            <div className="password-section-heading full-width">
+                                                <h3>Change Password</h3>
+                                                <p>
+                                                    Leave these fields empty if
+                                                    you don't want to change
+                                                    your password.
+                                                </p>
+                                            </div>
 
-                                    <div className="profile-field">
-                                        <label>Address</label>
-                                        <input
-                                            type="text"
-                                            name="address"
-                                            value={formData.address}
-                                            onChange={handleChange}
-                                            disabled={!editing}
-                                            placeholder="Enter your address"
-                                        />
-                                    </div>
+                                            {/* Current Password */}
+                                            <div className="profile-field full-width">
+                                                <label htmlFor="currentPassword">
+                                                    Current Password
+                                                </label>
 
-                                    <div className="profile-field full-width">
-                                        <label>About Me</label>
-                                        <textarea
-                                            name="bio"
-                                            value={formData.bio}
-                                            onChange={handleChange}
-                                            disabled={!editing}
-                                            placeholder="Tell us a little about yourself..."
-                                            rows="5"
-                                        />
-                                    </div>
+                                                <div className="password-input-wrapper">
+                                                    <input
+                                                        type={
+                                                            showPasswords.currentPassword
+                                                                ? "text"
+                                                                : "password"
+                                                        }
+                                                        id="currentPassword"
+                                                        name="currentPassword"
+                                                        value={formData.currentPassword}
+                                                        onChange={handleChange}
+                                                        disabled={saving}
+                                                        placeholder="Enter your current password"
+                                                        autoComplete="current-password"
+                                                    />
+
+                                                    <button
+                                                        type="button"
+                                                        className="password-toggle"
+                                                        onClick={() => togglePassword("currentPassword")}
+                                                        aria-label={
+                                                            showPasswords.currentPassword
+                                                                ? "Hide current password"
+                                                                : "Show current password"
+                                                        }
+                                                    >
+                                                        {showPasswords.currentPassword
+                                                            ? <EyeOff size={19} />
+                                                            : <Eye size={19} />
+                                                        }
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            {/* New Password */}
+                                            <div className="profile-field">
+                                                <label htmlFor="password">
+                                                    New Password
+                                                </label>
+
+                                                <div className="password-input-wrapper">
+                                                    <input
+                                                        type={
+                                                            showPasswords.password
+                                                                ? "text"
+                                                                : "password"
+                                                        }
+                                                        id="password"
+                                                        name="password"
+                                                        value={formData.password}
+                                                        onChange={handleChange}
+                                                        disabled={saving}
+                                                        placeholder="Enter new password"
+                                                        autoComplete="new-password"
+                                                        minLength="6"
+                                                    />
+
+                                                    <button
+                                                        type="button"
+                                                        className="password-toggle"
+                                                        onClick={() => togglePassword("password")}
+                                                        aria-label={
+                                                            showPasswords.password
+                                                                ? "Hide new password"
+                                                                : "Show new password"
+                                                        }
+                                                    >
+                                                        {showPasswords.password
+                                                            ? <EyeOff size={19} />
+                                                            : <Eye size={19} />
+                                                        }
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            {/* Confirm Password */}
+                                            <div className="profile-field">
+                                                <label htmlFor="confirmPassword">
+                                                    Confirm New Password
+                                                </label>
+
+                                                <div className="password-input-wrapper">
+                                                    <input
+                                                        type={
+                                                            showPasswords.confirmPassword
+                                                                ? "text"
+                                                                : "password"
+                                                        }
+                                                        id="confirmPassword"
+                                                        name="confirmPassword"
+                                                        value={formData.confirmPassword}
+                                                        onChange={handleChange}
+                                                        disabled={saving}
+                                                        placeholder="Confirm new password"
+                                                        autoComplete="new-password"
+                                                    />
+
+                                                    <button
+                                                        type="button"
+                                                        className="password-toggle"
+                                                        onClick={() => togglePassword("confirmPassword")}
+                                                        aria-label={
+                                                            showPasswords.confirmPassword
+                                                                ? "Hide confirm password"
+                                                                : "Show confirm password"
+                                                        }
+                                                    >
+                                                        {showPasswords.confirmPassword
+                                                            ? <EyeOff size={19} />
+                                                            : <Eye size={19} />
+                                                        }
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </>
+                                    )}
 
                                 </div>
 
+                                {/* Form Actions */}
                                 {editing && (
                                     <div className="profile-form-actions">
+
                                         <button
                                             type="button"
                                             className="cancel-profile-btn"
@@ -344,24 +581,32 @@ function BuyerProfile() {
                                             className="save-profile-btn"
                                             disabled={saving}
                                         >
-                                            {saving ? "Saving..." : "Save Changes"}
+                                            {saving
+                                                ? "Saving..."
+                                                : "Save Changes"}
                                         </button>
+
                                     </div>
                                 )}
+
                             </form>
 
+                            {/* Security Note */}
                             <div className="profile-security-note">
                                 <span>🔒</span>
+
                                 <div>
-                                    <strong>Your information is protected</strong>
+                                    <strong>Your Account Security</strong>
+
                                     <p>
-                                        Keep your contact details up to date so we
-                                        can communicate with you about your orders.
+                                        Your password is protected.
+                                        Use a strong password and never share
+                                        your login credentials.
                                     </p>
                                 </div>
                             </div>
-                        </section>
 
+                        </section>
                     </div>
                 </div>
             </main>

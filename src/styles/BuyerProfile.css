@@ -400,3 +400,145 @@
         width: 100%;
     }
 }
+
+
+
+
+
+.profile-field small {
+    font-size: 11px;
+    color: #89939d;
+    line-height: 1.5;
+}
+
+.profile-field input {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.profile-field input:disabled {
+    opacity: 1;
+}
+
+.profile-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+@media (max-width: 600px) {
+    .profile-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+.password-section-heading {
+    grid-column: 1 / -1;
+    border-top: 1px solid #edf0f2;
+    padding-top: 22px;
+}
+
+.password-section-heading h3 {
+    margin: 0 0 7px;
+    font-size: 16px;
+    color: #2c3e50;
+}
+
+.password-section-heading p {
+    margin: 0;
+    font-size: 12px;
+    color: #89939d;
+}
+
+.profile-field input {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.profile-field input:disabled {
+    opacity: 1;
+}
+
+@media (max-width: 600px) {
+    .password-section-heading {
+        grid-column: auto;
+    }
+}
+
+
+
+
+/* Password input wrapper */
+.password-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.password-input-wrapper input {
+    width: 100%;
+    padding-right: 48px;
+    box-sizing: border-box;
+}
+
+/* Eye toggle button */
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: #89939d;
+    cursor: pointer;
+    padding: 5px;
+    transition: color 0.2s ease;
+}
+
+.password-toggle:hover {
+    color: #27ae60;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #27ae60;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.password-toggle:disabled {
+    cursor: not-allowed;
+}
+
+.password-section-heading {
+    border-top: 1px solid #edf0f2;
+    padding-top: 22px;
+}
+
+.password-section-heading h3 {
+    margin: 0 0 7px;
+    font-size: 16px;
+    color: #2c3e50;
+}
+
+.password-section-heading p {
+    margin: 0;
+    font-size: 12px;
+    color: #89939d;
+}
+
+.profile-field input {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+    .password-section-heading {
+        grid-column: auto;
+    }
+}
+

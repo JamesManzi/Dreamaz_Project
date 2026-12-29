@@ -233,7 +233,7 @@ const Checkout = () => {
                                 />
                                 <span>
                                     <strong>MTN Mobile Money</strong>
-                                    <small>Payment confirmation will be required.</small>
+                                    <small>Dial *182*1*1*0783754321.</small>
                                 </span>
                             </label>
                         </div>

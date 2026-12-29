@@ -71,20 +71,25 @@ function Login() {
 
     const isValid = !errors.email && !errors.password;
 
-    const authenticateUser = (user, token) => {
-        localStorage.setItem("userId", user.id);
-        localStorage.setItem("token", token);
+   
+const authenticateUser = (user, token) => {
+    localStorage.setItem("userId", user.id);
+    localStorage.setItem("token", token);
+    localStorage.setItem("user", JSON.stringify(user));
 
-        setSuccess(true);
+    window.dispatchEvent(new Event("authChange"));
 
-        redirectTimer.current = setTimeout(() => {
-            navigate(
-                user.role === "admin"
-                    ? "/admin-dashboard"
-                    : "/dashboard"
-            );
-        }, 1500);
-    };
+    setSuccess(true);
+
+    redirectTimer.current = setTimeout(() => {
+        navigate(
+            user.role === "admin"
+                ? "/admin-dashboard"
+                : "/dashboard"
+        );
+    }, 1500);
+};
+
 
     const handleSubmit = async (e) => {
         e.preventDefault();

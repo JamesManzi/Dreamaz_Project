@@ -164,3 +164,22 @@
         padding: 8px 10px;
     }
 }
+
+
+
+
+
+.logout-button {
+    background: red;
+    color: white;
+    border: 1px solid black;
+    padding: 10px 22px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+.logout-button:hover {
+    background: darkred;
+}

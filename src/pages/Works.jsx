@@ -479,8 +479,6 @@ function Works() {
 
     return (
         <div className="works-page" ref={pageRef}>
-            <Navbar />
-
             {/* Top Scroll Progress Rail */}
             <div className="works-progress-rail" aria-hidden="true">
                 <div

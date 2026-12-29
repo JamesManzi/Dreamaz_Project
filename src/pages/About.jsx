@@ -155,7 +155,6 @@ function Showcase() {
 function About() {
     return (
         <div className="about-page">
-            <Navbar />
 
             <main>
                 {/* HERO */}

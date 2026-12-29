@@ -333,8 +333,6 @@ function Merchs() {
 
     return (
         <div className="merchs-page">
-            <Navbar />
-
             <header className="merchs-hero">
                 <p className="merchs-subtitle">DREAMAZ INK COLLECTION</p>
                 <h1>Our Merchandise</h1>

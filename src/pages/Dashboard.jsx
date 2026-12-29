@@ -2,9 +2,7 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 
-import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import DashboardNavbar from "../components/DashboardNavbar";
 import api from "../api";
 import { useMessage } from "../components/ShowMessage";
 import "../styles/Dashboard.css";
@@ -156,13 +154,15 @@ function Dashboard() {
             Authorization: `Bearer ${token}`
         };
     }, []);
-
     const logoutAndRedirect = useCallback(() => {
-        localStorage.removeItem("token");
-        localStorage.removeItem("userId");
+    localStorage.removeItem("token");
+    localStorage.removeItem("userId");
+    localStorage.removeItem("user");
 
-        navigate("/login");
-    }, [navigate]);
+    window.dispatchEvent(new Event("authChange"));
+
+    navigate("/login", { replace: true });
+}, [navigate]);
 
     /* =====================================================
        FETCH CART COUNT
@@ -433,19 +433,12 @@ function Dashboard() {
     /* =====================================================
    LOADING SCREEN
 ===================================================== */
-
 if (loading) {
     return (
-        <>
-            <Navbar />
-
-            <Loading
-                loading={true}
-                message="Please wait while we prepare your dashboard."
-            />
-
-            <Footer />
-        </>
+        <Loading
+            loading={true}
+            message="Please wait while we prepare your dashboard."
+        />
     );
 }
 
@@ -461,7 +454,6 @@ if (loading) {
 
     return (
         <>
-            <DashboardNavbar/>
 
             <main className="client-dashboard">
 
