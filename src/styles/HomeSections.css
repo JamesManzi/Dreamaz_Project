@@ -1,0 +1,267 @@
+
+.home-section {
+    width: 100%;
+    padding: 90px 7%;
+}
+
+.home-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.section-label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: #888;
+}
+
+.home-section-heading h2,
+.about-preview-content h2 {
+    font-family: "Mazzard", sans-serif;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 600;
+    margin: 0 0 12px;
+}
+
+.home-section-heading p,
+.about-preview-content p {
+    color: #777;
+    font-family: "Montserrat", sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.section-link,
+.about-link {
+    color: #111;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.artwork-grid,
+.trending-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.artwork-card,
+.trending-card {
+    text-decoration: none;
+    color: #111;
+    min-width: 0;
+}
+
+.artwork-card-image,
+.trending-card-image {
+    width: 100%;
+    height: 310px;
+    overflow: hidden;
+    background: #f1f1f1;
+}
+
+.artwork-card-image img,
+.artwork-card-image video,
+.trending-card-image img,
+.trending-card-image video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.artwork-card-info,
+.trending-card-info {
+    padding-top: 17px;
+}
+
+.artwork-card-info span,
+.trending-card-info span {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #888;
+}
+
+.artwork-card-info h3,
+.trending-card-info h3 {
+    font-size: 16px;
+    margin: 9px 0;
+}
+
+.artwork-card-info p,
+.trending-card-info p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #777;
+}
+
+.artwork-card-info p {
+    color: #111;
+    font-weight: 600;
+}
+
+.trending-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.category-card {
+    padding: 35px 28px;
+    min-height: 180px;
+    border: 1px solid #e5e5e5;
+    text-decoration: none;
+    color: #111;
+    transition: background 0.3s, color 0.3s;
+}
+
+.category-card:hover {
+    background: #111;
+    color: #fff;
+}
+
+.category-card h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.category-card p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #888;
+}
+
+.category-card:hover p {
+    color: #ccc;
+}
+
+.category-card span {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.home-about {
+    padding: 110px 10%;
+    background: #f7f7f7;
+}
+
+.about-preview-content {
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-preview-content p {
+    margin: 20px auto 28px;
+}
+
+.creative-community {
+    background: #111;
+    color: #fff;
+    padding: 90px 7%;
+    text-align: center;
+}
+
+.creative-community h2 {
+    font-family: "Mazzard", sans-serif;
+    font-size: clamp(30px, 5vw, 48px);
+    margin: 15px 0;
+}
+
+.creative-community p {
+    max-width: 550px;
+    margin: 0 auto 30px;
+    color: #bbb;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.community-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.community-actions a {
+    padding: 14px 24px;
+    font-size: 12px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.community-primary {
+    background: #fff;
+    color: #111;
+}
+
+.community-secondary {
+    border: 1px solid #777;
+    color: #fff;
+}
+
+.section-loading,
+.section-empty {
+    font-size: 14px;
+    color: #777;
+    padding: 25px 0;
+}
+
+@media (max-width: 900px) {
+    .artwork-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .trending-grid,
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .artwork-card-image,
+    .trending-card-image {
+        height: 260px;
+    }
+}
+
+@media (max-width: 600px) {
+    .home-section {
+        padding: 65px 5%;
+    }
+
+    .home-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .artwork-grid,
+    .trending-grid,
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .artwork-card-image,
+    .trending-card-image {
+        height: 330px;
+    }
+
+    .home-about {
+        padding: 75px 6%;
+    }
+
+    .creative-community {
+        padding: 70px 6%;
+    }
+}

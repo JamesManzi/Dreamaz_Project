@@ -1,12 +1,26 @@
 
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import {
+    BrowserRouter,
+    Routes,
+    Route,
+    useLocation
+} from "react-router-dom";
+
 import { GoogleOAuthProvider } from "@react-oauth/google";
 
+// Pages
 import Home from "./pages/Home";
 import AdminDashboard from "./pages/AdminDashboard";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Dashboard from "./pages/Dashboard";
+import Works from "./pages/Works";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+import Merchs from "./pages/Merchs";
+import Privacy from "./pages/Privacy";
 
+// Admin components
 import Setting from "./components/Setting";
 import CreateUsers from "./components/CreateUsers";
 import ManageUsers from "./components/ManageUsers";
@@ -15,8 +29,9 @@ import ManageProducts from "./components/ManageProducts";
 import CreateTrending from "./components/CreateTrending";
 import ManageTrendings from "./components/ManageTrendings";
 import ManageOrders from "./components/ManageOrders";
+import AdminNavbar from "./components/AdminNavbar";
 
-import Dashboard from "./pages/Dashboard";
+// Buyer components
 import Cart from "./components/Cart";
 import Checkout from "./components/Checkout";
 import OrderSuccess from "./components/OrderSuccess";
@@ -24,33 +39,48 @@ import MyOrders from "./components/MyOrders";
 import BuyerProfile from "./components/BuyerProfile";
 import BuyerOrders from "./components/BuyerOrders";
 
-import Privacy from "./pages/Privacy";
-import Works from "./pages/Works";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
-import Hero from "./components/Hero";
-import Merchs from "./pages/Merchs";
-import Footer from "./components/Footer";
+// Other components
 import Navbar from "./components/Navbar";
-
+import Footer from "./components/Footer";
+import Hero from "./components/Hero";
 import ForgotPassword from "./components/ForgotPassword";
 import ResetPassword from "./components/ResetPassword";
 import VerifyCode from "./components/VerifyCode";
 
-// Shared application layout
+// Application Layout
 function AppLayout() {
     const location = useLocation();
 
-    // Hide shared Navbar on authentication pages
+    // Authentication pages
     const hideNavbar = [
         "/login",
-        "/register"
+        "/register",
+        "/forgot-password",
+        "/reset-password",
+        "/verify-code"
+    ].includes(location.pathname);
+
+    // Admin pages
+    const isAdminPage = [
+        "/admin-dashboard",
+        "/setting",
+        "/create-users",
+        "/manage-users",
+        "/create-product",
+        "/manage-products",
+        "/createTrending",
+        "/manage-trendings",
+        "/manageOrders"
     ].includes(location.pathname);
 
     return (
         <>
-            {!hideNavbar && <Navbar />}
+            {/* Navigation */}
+            {!hideNavbar && (
+                isAdminPage ? <AdminNavbar /> : <Navbar />
+            )}
 
+            {/* Application Routes */}
             <Routes>
                 {/* Public pages */}
                 <Route path="/" element={<Home />} />
@@ -67,7 +97,7 @@ function AppLayout() {
                 <Route path="/reset-password" element={<ResetPassword />} />
                 <Route path="/verify-code" element={<VerifyCode />} />
 
-                {/* Admin */}
+                {/* Admin dashboard */}
                 <Route path="/admin-dashboard" element={<AdminDashboard />} />
                 <Route path="/setting" element={<Setting />} />
                 <Route path="/create-users" element={<CreateUsers />} />
@@ -78,7 +108,7 @@ function AppLayout() {
                 <Route path="/manage-trendings" element={<ManageTrendings />} />
                 <Route path="/manageOrders" element={<ManageOrders />} />
 
-                {/* Buyer */}
+                {/* Buyer dashboard */}
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/buyerProfile" element={<BuyerProfile />} />
                 <Route path="/cart" element={<Cart />} />
@@ -95,7 +125,7 @@ function AppLayout() {
     );
 }
 
-// Main application
+// Main App Component
 function App() {
     const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID?.trim();
 

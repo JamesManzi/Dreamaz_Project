@@ -1,0 +1,119 @@
+
+.home-about {
+    width: 100%;
+    padding: 110px 8%;
+    background: #f7f7f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-preview-content {
+    width: 100%;
+    max-width: 1050px;
+}
+
+.section-label {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: #777;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.about-preview-content h2 {
+    max-width: 850px;
+    margin: 0 0 28px;
+    color: #111;
+    font-size: clamp(36px, 5.5vw, 66px);
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: -2.5px;
+}
+
+.about-preview-content h2 span {
+    color: #888;
+}
+
+.about-preview-content p {
+    max-width: 720px;
+    margin: 0;
+    color: #626262;
+    font-size: 16px;
+    line-height: 1.9;
+    font-weight: 400;
+}
+
+.about-preview-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+    max-width: 720px;
+    margin-top: 38px;
+}
+
+.about-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #111;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #111;
+    transition: gap 0.3s ease, color 0.3s ease;
+}
+
+.about-link:hover {
+    gap: 19px;
+    color: #777;
+}
+
+.about-tagline {
+    color: #999;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .home-about {
+        padding: 75px 6%;
+    }
+
+    .about-preview-content h2 {
+        font-size: clamp(34px, 8vw, 48px);
+        letter-spacing: -1.5px;
+    }
+
+    .about-preview-content p {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .about-preview-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .home-about {
+        padding: 60px 20px;
+    }
+
+    .section-label {
+        font-size: 10px;
+        letter-spacing: 1.8px;
+    }
+
+    .about-preview-content h2 {
+        font-size: 36px;
+    }
+}

@@ -101,7 +101,7 @@ function Navbar() {
 
             <div className="nav-button">
                 {isLoggedIn ? (
-                    <button type="button" onClick={logout}>
+                    <button type="button" onClick={logout} className="logout-btn">
                         Logout
                     </button>
                 ) : (

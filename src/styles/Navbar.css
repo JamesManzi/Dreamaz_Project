@@ -165,11 +165,7 @@
     }
 }
 
-
-
-
-
-.logout-button {
+.logout-btn {
     background: red;
     color: white;
     border: 1px solid black;

@@ -83,7 +83,7 @@
     gap: 32px 80px;
 }
 .about-story-text p:first-child { margin-top: 0; }
-.about-story-text p, .contributors-heading p > p { color: var(--muted); margin-bottom: 16px; }
+.about-story-text p, .contributors-heading p { color: var(--muted); margin-bottom: 16px; }
 
 /* Contributors */
 .about-contributors { background: var(--soft); }
