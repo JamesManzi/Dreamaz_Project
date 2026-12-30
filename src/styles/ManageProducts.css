@@ -13,11 +13,12 @@
     color: #26352d;
     font-family: inherit;
 }
-
 .product-information {
     min-height: 100vh;
-    margin-left: 250px;
+    margin-left: 260px;
     padding: 34px 36px 50px;
+    background: #f6f7f5;
+    color: #26352d;
 }
 
 .manage-products-content {
@@ -265,14 +266,14 @@
 
 /* SMALLER PRODUCT CARDS */
 
-.product-info {
+.manage-product-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     align-items: stretch;
     gap: 15px;
 }
 
-.product-card {
+.admin-product-card {
     min-width: 0;
     overflow: hidden;
     border: 1px solid #e9ece8;
@@ -281,7 +282,7 @@
     transition: transform .22s ease, box-shadow .22s ease;
 }
 
-.product-card:hover {
+.admin-product-card:hover {
     transform: translateY(-3px);
     box-shadow: 0 9px 22px rgba(35, 55, 42, .09);
 }
@@ -966,7 +967,7 @@
         padding-left: 25px;
     }
 
-    .product-info {
+    .manage-product-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
@@ -981,7 +982,7 @@
         padding: 25px 20px 40px;
     }
 
-    .product-info {
+    .manage-product-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
@@ -1004,7 +1005,7 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .product-info {
+    .manage-product-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 11px;
     }
@@ -1122,7 +1123,7 @@
 }
 
 @media (max-width: 340px) {
-    .product-info {
+    .manage-product-grid {
         grid-template-columns: 1fr;
     }
 
@@ -1133,4 +1134,67 @@
     .update-media-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+}
+
+
+
+
+
+html,
+body,
+#root {
+    min-height: 100%;
+    margin: 0;
+    width: 100%;
+}
+
+.manage-product-layout {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #f6f7f5 !important;
+    overflow-x: hidden;
+}
+
+.product-information {
+    display: block;
+    min-height: 100vh;
+    background-color: #f6f7f5 !important;
+    position: relative;
+    z-index: 1;
+}
+
+.manage-products-content {
+    display: block;
+    width: 100%;
+}
+
+/* KEEP PRODUCT CARDS VISIBLE
+   Protects against hide or fade-in rules from other stylesheets. */
+
+.manage-product-grid,
+.admin-product-card {
+    opacity: 1 !important;
+    visibility: visible !important;
+    animation: none !important;
+}
+
+.manage-product-grid {
+    display: grid !important;
+    height: auto !important;
+}
+
+.admin-product-card {
+    display: flex !important;
+    flex-direction: column;
+    height: auto !important;
+}
+
+.admin-product-card .product-carousel {
+    flex-shrink: 0;
+}
+
+.admin-product-card .product-card-content {
+    opacity: 1 !important;
+    visibility: visible !important;
 }

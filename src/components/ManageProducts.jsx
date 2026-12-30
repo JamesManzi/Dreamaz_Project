@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -758,127 +757,69 @@ function ManageProducts() {
                         </div>
 
 
-                        {/* PRODUCT GRID */}
-
                         {loading ? (
+    <div className="products-loading">
+        <div className="products-spinner"></div>
+        <p>Loading your products...</p>
+    </div>
+) : filteredProducts.length > 0 ? (
+    <div className="manage-product-grid">
+        {filteredProducts.map((product, index) => (
+            <article
+                className="admin-product-card"
+                key={product._id || index}
+            >
+                <ProductCarousel product={product} />
 
-                            <div className="products-loading">
-                                <div className="products-spinner"></div>
-                                <p>Loading your products...</p>
-                            </div>
+                <div className="product-card-content">
+                    <div className="product-card-top">
+                        <span className="product-category">
+                            {product.category || "Uncategorized"}
+                        </span>
 
-                        ) : filteredProducts.length > 0 ? (
+                        <span className={`product-status ${product.availability?.toLowerCase() || ""}`}>
+                            {product.availability || "Unknown"}
+                        </span>
+                    </div>
 
-                            <div className="product-info">
+                    <h3>{product.name || "Unnamed product"}</h3>
 
-                                {filteredProducts.map(product => (
+                    <p className="product-description">
+                        {product.description || "No description available."}
+                    </p>
 
-                                    <article
-                                        className="product-card"
-                                        key={product._id}
-                                    >
+                    <div className="product-price">
+                        {Number(product.price || 0).toLocaleString()} RWF
+                    </div>
 
-                                        {/* MEDIA */}
+                    <div className="product-card-actions">
+                        <button
+                            type="button"
+                            className="edit-product-button"
+                            onClick={() => handleUpdate(product)}
+                        >
+                            <FontAwesomeIcon icon={faPenToSquare} />
+                            Edit Product
+                        </button>
 
-                                        <ProductCarousel product={product} />
-
-
-                                        {/* PRODUCT DETAILS */}
-
-                                        <div className="product-card-content">
-
-                                            <div className="product-card-top">
-
-                                                <span className="product-category">
-                                                    {product.category || "Uncategorized"}
-                                                </span>
-
-                                                <span
-                                                    className={`product-status ${product.availability?.toLowerCase() || "unknown"}`}
-                                                >
-                                                    {product.availability || "Unknown"}
-                                                </span>
-
-                                            </div>
-
-
-                                            <h3>{product.name}</h3>
-
-                                            <p className="product-description">
-                                                {product.description ||
-                                                    "No product description available."}
-                                            </p>
-
-
-                                            <div className="product-price">
-                                                {Number(product.price || 0).toLocaleString()}
-                                            </div>
-
-
-                                            <div className="product-card-actions">
-
-                                                <button
-                                                    type="button"
-                                                    className="edit-product-button"
-                                                    onClick={() => handleUpdate(product)}
-                                                >
-                                                    <FontAwesomeIcon icon={faPenToSquare} />
-                                                    Edit Product
-                                                </button>
-
-
-                                                <button
-                                                    type="button"
-                                                    className="delete-product-button"
-                                                    onClick={() => handleDelete(product._id)}
-                                                    aria-label="Delete product"
-                                                >
-                                                    <FontAwesomeIcon icon={faTrash} />
-                                                </button>
-
-                                            </div>
-
-                                        </div>
-
-                                    </article>
-
-                                ))}
-
-                            </div>
-
-                        ) : (
-
-                            <div className="products-empty">
-
-                                <div className="empty-product-icon">
-                                    <FontAwesomeIcon icon={faBox} />
-                                </div>
-
-                                <h3>
-                                    {products.length === 0
-                                        ? "No products yet"
-                                        : "No matching products"}
-                                </h3>
-
-                                <p>
-                                    {products.length === 0
-                                        ? "Start building your store by adding your first product."
-                                        : "Try changing your search or filter settings."}
-                                </p>
-
-                                {products.length === 0 && (
-                                    <Link
-                                        to="/create-product"
-                                        className="empty-add-button"
-                                    >
-                                        <FontAwesomeIcon icon={faPlus} />
-                                        Create First Product
-                                    </Link>
-                                )}
-
-                            </div>
-
-                        )}
+                        <button
+                            type="button"
+                            className="delete-product-button"
+                            onClick={() => handleDelete(product._id)}
+                        >
+                            <FontAwesomeIcon icon={faTrash} />
+                        </button>
+                    </div>
+                </div>
+            </article>
+        ))}
+    </div>
+) : (
+    <div className="products-empty">
+        <h3>No matching products</h3>
+        <p>Try changing your filters.</p>
+    </div>
+)}
 
                     </section>
 
